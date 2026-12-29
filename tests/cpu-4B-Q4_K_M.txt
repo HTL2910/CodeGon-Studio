@@ -1,0 +1,14 @@
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | --: | --------------: | -------------------: |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       4 |     256 |      128 |   1 |            pp96 |         67.24 ± 2.95 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       4 |     256 |      128 |   1 |            tg32 |          7.66 ± 0.20 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       6 |     256 |      128 |   1 |            pp96 |         84.46 ± 0.14 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       6 |     256 |      128 |   1 |            tg32 |          8.49 ± 0.02 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       8 |     256 |      128 |   1 |            pp96 |         97.46 ± 0.68 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |       8 |     256 |      128 |   1 |            tg32 |          8.85 ± 0.11 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |      10 |     256 |      128 |   1 |            pp96 |        102.87 ± 0.89 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |      10 |     256 |      128 |   1 |            tg32 |          8.92 ± 0.02 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |      12 |     256 |      128 |   1 |            pp96 |        111.61 ± 0.53 |
+| qwen35 4B Q4_K - Medium        |   2.54 GiB |     4.21 B | CPU        |      12 |     256 |      128 |   1 |            tg32 |          9.24 ± 0.20 |
+
+build: 7635c1fd4 (13743)

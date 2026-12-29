@@ -1,0 +1,152 @@
+{
+  "profile": "auto",
+  "sha256": "32396897dc8b616873ee0f17944bd3fb5f53f22dc5b58f2da1b2603a66f3a980",
+  "rows": [
+    {
+      "case": "io",
+      "seconds": 24.9,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 1561.8,
+        "browser": 487.6,
+        "studio": 51.2,
+        "runtime": 13.4,
+        "sum": 2113.5,
+        "free": 4012.2
+      }
+    },
+    {
+      "case": "repair",
+      "seconds": 9.55,
+      "calls": [],
+      "models": [],
+      "repairs": 1,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 0.0,
+        "browser": 496.0,
+        "studio": 51.3,
+        "runtime": 0.0,
+        "sum": 547.2,
+        "free": 13921.5
+      }
+    },
+    {
+      "case": "module",
+      "seconds": 26.88,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 2993.9,
+        "browser": 464.7,
+        "studio": 52.4,
+        "runtime": 13.4,
+        "sum": 3523.4,
+        "free": 10961.1
+      }
+    },
+    {
+      "case": "large",
+      "seconds": 17.7,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 2994.3,
+        "browser": 491.2,
+        "studio": 51.9,
+        "runtime": 13.4,
+        "sum": 3550.0,
+        "free": 11550.4
+      }
+    },
+    {
+      "case": "web",
+      "seconds": 146.29,
+      "calls": [
+        "auto",
+        "auto"
+      ],
+      "models": [
+        "2B",
+        "4B"
+      ],
+      "repairs": 1,
+      "status": "Đã chạy index.html",
+      "passed": false,
+      "problem": "[\"Cannot read properties of null (reading 'addEventListener')\"]",
+      "mib": {
+        "model": 2994.2,
+        "browser": 384.8,
+        "studio": 51.7,
+        "runtime": 13.4,
+        "sum": 3431.2,
+        "free": 8274.9
+      }
+    },
+    {
+      "case": "flask",
+      "seconds": 67.21,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy app.py",
+      "passed": true,
+      "mib": {
+        "model": 1561.7,
+        "browser": 387.0,
+        "studio": 51.7,
+        "runtime": 78.4,
+        "sum": 2054.3,
+        "free": 11515.1
+      }
+    },
+    {
+      "case": "node",
+      "seconds": 49.2,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy server.js",
+      "passed": true,
+      "mib": {
+        "model": 1562.0,
+        "browser": 383.3,
+        "studio": 51.9,
+        "runtime": 136.9,
+        "sum": 2113.5,
+        "free": 10993.9
+      }
+    }
+  ]
+}

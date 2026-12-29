@@ -1,0 +1,14 @@
+| model                          |       size |     params | backend    | threads | n_batch | n_ubatch |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | ------: | -------: | --: | --------------: | -------------------: |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       4 |     256 |      128 |   1 |            pp96 |        151.60 ± 3.79 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       4 |     256 |      128 |   1 |            tg32 |         15.14 ± 0.96 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       6 |     256 |      128 |   1 |            pp96 |        211.53 ± 2.67 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       6 |     256 |      128 |   1 |            tg32 |         17.24 ± 0.14 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       8 |     256 |      128 |   1 |            pp96 |        227.56 ± 4.16 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |       8 |     256 |      128 |   1 |            tg32 |         16.70 ± 1.12 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |      10 |     256 |      128 |   1 |            pp96 |        241.58 ± 4.52 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |      10 |     256 |      128 |   1 |            tg32 |         17.09 ± 1.55 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |      12 |     256 |      128 |   1 |            pp96 |        241.04 ± 2.84 |
+| qwen35 2B Q5_K - Medium        |   1.33 GiB |     1.88 B | CPU        |      12 |     256 |      128 |   1 |            tg32 |         17.72 ± 0.50 |
+
+build: 7635c1fd4 (13743)

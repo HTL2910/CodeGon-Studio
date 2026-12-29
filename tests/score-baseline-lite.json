@@ -1,0 +1,139 @@
+{
+  "profile": "lite",
+  "sha256": "d67dcf303e938d0f84fba9d84640c6fbfc72250ab1121432809934a4166a3f1e",
+  "rows": [
+    {
+      "case": "io",
+      "seconds": 11.55,
+      "calls": [
+        "lite"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": false,
+      "problem": "('6', 'Lỗi: cần nhập một dòng các số nguyên')",
+      "mib": {
+        "model": 1564.7,
+        "browser": 465.8,
+        "studio": 50.6,
+        "runtime": 13.4,
+        "sum": 2094.4,
+        "free": 14607.8
+      }
+    },
+    {
+      "case": "repair",
+      "seconds": 20.82,
+      "calls": [
+        "lite",
+        "lite",
+        "lite"
+      ],
+      "repairs": 2,
+      "status": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "passed": false,
+      "problem": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "mib": {
+        "model": 1564.9,
+        "browser": 471.1,
+        "studio": 50.7,
+        "runtime": 13.4,
+        "sum": 2079.1,
+        "free": 14408.0
+      }
+    },
+    {
+      "case": "module",
+      "seconds": 14.15,
+      "calls": [
+        "lite",
+        "lite"
+      ],
+      "repairs": 1,
+      "status": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "passed": false,
+      "problem": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "mib": {
+        "model": 1572.4,
+        "browser": 470.3,
+        "studio": 51.1,
+        "runtime": 13.4,
+        "sum": 2099.5,
+        "free": 14804.4
+      }
+    },
+    {
+      "case": "large",
+      "seconds": 0.05,
+      "calls": [],
+      "repairs": 0,
+      "status": "Tệp đang chọn quá dài cho model này. Hãy chia nhỏ tệp hoặc chọn 4B.",
+      "passed": false,
+      "problem": "Tệp đang chọn quá dài cho model này. Hãy chia nhỏ tệp hoặc chọn 4B.",
+      "mib": {
+        "model": 0.0,
+        "browser": 381.1,
+        "studio": 51.1,
+        "runtime": 0.0,
+        "sum": 432.2,
+        "free": 17214.3
+      }
+    },
+    {
+      "case": "web",
+      "seconds": 31.54,
+      "calls": [
+        "lite",
+        "lite"
+      ],
+      "repairs": 1,
+      "status": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "passed": false,
+      "problem": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "mib": {
+        "model": 1565.5,
+        "browser": 391.6,
+        "studio": 51.5,
+        "runtime": 13.4,
+        "sum": 2015.3,
+        "free": 14181.5
+      }
+    },
+    {
+      "case": "flask",
+      "seconds": 48.05,
+      "calls": [
+        "lite"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy app.py",
+      "passed": true,
+      "mib": {
+        "model": 1564.9,
+        "browser": 380.7,
+        "studio": 51.8,
+        "runtime": 78.6,
+        "sum": 2058.9,
+        "free": 12349.4
+      }
+    },
+    {
+      "case": "node",
+      "seconds": 18.73,
+      "calls": [
+        "lite"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy server.js",
+      "passed": true,
+      "mib": {
+        "model": 1564.5,
+        "browser": 384.3,
+        "studio": 52.0,
+        "runtime": 135.7,
+        "sum": 2115.2,
+        "free": 14103.4
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gọn Studio · Benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:4vw 3vw;background:#f6f8f5;color:#17392f;font:16px/1.55 "Segoe UI",sans-serif}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2}h1{font-size:clamp(28px,4vw,45px);max-width:850px;margin:.4em 0}
+h2{margin-top:2em}p{max-width:860px;color:#48645c}article{background:white;border-radius:15px;border:1px solid #d9e4dc;padding:18px 22px;margin:14px 0}
+header{color:#25725b;letter-spacing:.1em;font-weight:650;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stats b{font-size:30px;display:block;font-weight:650;margin-top:8px}.stats article{background:#174b40;color:white;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{white-space:nowrap;text-align:right;padding:12px 9px;border-bottom:1px solid #e5ece7}
+td:first-child,th:first-child{text-align:left}th{font-weight:500;color:#527065;background:#f7faf7}
+.scroll{overflow:auto}.pass,.fail{padding:2px 9px;border-radius:8px;color:#12654c;background:#dcf3e9;font-weight:600}
+.fail{background:#fbe9df;color:#a33b12}summary{cursor:pointer;font-weight:600;margin:10px 0}
+code{overflow-wrap:anywhere}details{margin:12px 0}progress{accent-color:#15785f;width:90px;margin-left:8px}
+footer{padding-top:24px;font-size:12px;color:#537265}@media(max-width:830px){.stats{grid-template-columns:1fr 1fr}article{padding:13px}.stats article{margin:0}}
+#benchmark{background:#fff;border:1px solid #d6e5dc;border-radius:18px;padding:clamp(14px,3vw,36px);font-variant-numeric:tabular-nums}
+#benchmark h1{font-size:clamp(23px,3vw,33px);margin:9px 0 5px}
+#benchmark p{margin:0;font-size:15px}
+.benchrow{display:grid;grid-template-columns:215px minmax(0,1fr) 90px;gap:18px;align-items:center;margin-top:21px}
+.series{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;height:29px}
+.series i{background:#e7eee9;border-radius:5px}
+.series i.ok{background:#75a49b}
+.best .series i.ok{background:#08775e}
+.benchrow b,.benchrow output{font-size:18px;font-weight:650}
+.benchrow small{display:block;color:#526c66;font-size:14px}
+.benchrow output{text-align:right;white-space:nowrap}
+.benchrow.best b,.benchrow.best output{color:#036b53}
+.split{border-top:1px solid #dce6e0;margin-top:24px;padding-top:20px}
+.split .series i.ok{background:#486ba5}
+.split .series{width:calc(57.142857% - 2px)}
+#benchmark .note{margin-top:14px;color:#476057;font-size:14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.metrics div{padding:14px 18px;background:#e9f5ee;border-radius:12px;color:#275447;font-size:15px}
+.metrics b{display:block;font-size:25px;color:#0b533f}
+.metrics span{font-size:13px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+.filters button{border-radius:8px;font:600 14px "Segoe UI",sans-serif;padding:8px 13px;border:1px solid #c8ddd2;color:#19493d;background:white;cursor:pointer}
+.filters [aria-pressed=true]{color:white;background:#14654f;border-color:#14654f}
+.quant .series{width:100%;background:#e7eee9;border-radius:6px;display:block}
+.quant .series i{display:block;height:100%}
+.quant .benchrow output{font-size:16px}
+@media(max-width:710px){.benchrow{grid-template-columns:1fr auto;gap:7px 12px}.series{grid-row:2;grid-column:1/-1;height:22px}.benchrow b,.benchrow output{font-size:16px}.metrics div{padding:12px;font-size:13px}.metrics b{font-size:20px}.metrics span{display:block}.benchrow small{font-size:13px}}
+</style><main><section id="benchmark"><header>GỌN STUDIO　 /　 BENCHMARK LOCAL</header>
+<h1>Số tác vụ lập trình hoàn thành đúng</h1>
+<p>Cùng 7 bài trên máy Intel Core i5-14400 · 32 GB RAM · Mỗi ô màu là một bài đạt.</p>
+<div class="benchrow " data-time="18.73" data-ram="2.065625"><div><b>Qwen3.5 2B</b><small>Trước tối ưu</small></div><div class="series" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i></i><i></i><i></i><i></i><i></i></div><output>2/7</output></div>
+<div class="benchrow " data-time="14.07" data-ram="3.4875"><div><b>Qwen3.5 4B</b><small>Trước tối ưu</small></div><div class="series" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div><output>6/7</output></div>
+<div class="benchrow best" data-time="13.62" data-ram="3.4568359375"><div><b>Tự động · 2B / 4B</b><small>Bản phát hành</small></div><div class="series" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div><output>7/7</output></div>
+<div class="benchrow split" data-time="25.195" data-ram="3.46484375"><div><b>Kiểm tra độc lập</b><small>4 bài khác · Trước khi sửa ID</small></div><div class="series" aria-hidden="true"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i></i></div><output>3/4</output></div>
+<p class="note">Bài bật/tắt trượt vì sai ID của nút. Gọn đã sửa và đạt khi thử lại. Điểm độc lập vẫn là 3/4.</p>
+<div class="metrics"><div><b>13,62 giây</b>Thời gian trung vị <span>· 7 bài chính</span></div><div><b>3,46 GiB</b>RAM đỉnh đo được <span>· 7 bài chính</span></div></div>
+</section>
+<div class="filters" role="group" aria-label="Chọn số liệu">
+<button data-mode="score" aria-pressed="true">Số bài đạt</button><button data-mode="time" aria-pressed="false">Thời gian trung vị</button><button data-mode="ram" aria-pressed="false">RAM đỉnh</button>
+</div><script>
+const chart=document.querySelector('#benchmark'), initial=chart.innerHTML;
+document.querySelectorAll('.filters button').forEach(btn=>btn.onclick=()=>{
+  const key=btn.dataset.mode;
+  document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  chart.innerHTML=initial;chart.classList.toggle('quant',key!=='score');
+  if(key==='score')return;
+  const time=key==='time', max=time?25:4;
+  chart.querySelector('h1').textContent=btn.textContent+' trên bộ chính';
+  chart.querySelector('p').textContent=time?'Thang 0–25 giây. Thời gian tính cả bài trượt và bị ảnh hưởng bởi tải nền.':'Thang 0–4 GiB. Gồm model, Gọn, trình duyệt và tiến trình con.';
+  chart.querySelector('.split').remove();
+  chart.querySelector('.note').textContent='Mỗi cấu hình chạy một lượt trên 7 bài. Xem bảng bên dưới để đối chiếu với số bài đạt.';
+  for(const row of chart.querySelectorAll('.benchrow')){
+    const n=Number(row.dataset[key]),bar=document.createElement('i');
+    bar.className='ok';bar.style.width=(n/max*100)+'%';
+    row.querySelector('.series').replaceChildren(bar);
+    row.querySelector('output').textContent=n.toFixed(2).replace('.',',')+(time?' s':' GiB');
+  }
+});
+</script><h2>So sánh trên cùng bảy tác vụ</h2><article>
+<div class="scroll"><table><thead><tr><th>Phiên bản</th><th>Đạt</th><th>≤ 2 phút</th><th>≤ 5 phút</th><th>≤ 10 phút</th><th>Trung vị</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Trước khi tối ưu · 2B</td><td><b>2/7</b><progress value="2" max="7"></progress></td><td>2</td><td>2</td><td>2</td><td>18,7 s</td><td>2,1 GiB</td></tr><tr><td>Trước khi tối ưu · 4B</td><td><b>6/7</b><progress value="6" max="7"></progress></td><td>6</td><td>6</td><td>6</td><td>14,1 s</td><td>3,5 GiB</td></tr><tr><td>Vòng 1 · 2B</td><td><b>5/7</b><progress value="5" max="7"></progress></td><td>5</td><td>5</td><td>5</td><td>17,9 s</td><td>2,1 GiB</td></tr><tr><td>Vòng 1 · 4B</td><td><b>6/7</b><progress value="6" max="7"></progress></td><td>6</td><td>6</td><td>6</td><td>25,0 s</td><td>3,6 GiB</td></tr><tr><td>Vòng 1 · Tự động</td><td><b>7/7</b><progress value="7" max="7"></progress></td><td>7</td><td>7</td><td>7</td><td>17,7 s</td><td>3,5 GiB</td></tr><tr><td>Vòng 2 · 2B</td><td><b>6/7</b><progress value="6" max="7"></progress></td><td>6</td><td>6</td><td>6</td><td>31,9 s</td><td>2,1 GiB</td></tr><tr><td>Vòng 2 · 4B</td><td><b>7/7</b><progress value="7" max="7"></progress></td><td>7</td><td>7</td><td>7</td><td>24,9 s</td><td>3,5 GiB</td></tr><tr><td>Vòng 2 · Tự động</td><td><b>6/7</b><progress value="6" max="7"></progress></td><td>6</td><td>6</td><td>6</td><td>26,9 s</td><td>3,5 GiB</td></tr><tr><td>Bản phát hành · Tự động</td><td><b>7/7</b><progress value="7" max="7"></progress></td><td>7</td><td>7</td><td>7</td><td>13,6 s</td><td>3,5 GiB</td></tr></tbody></table></div>
+<p>Thời gian trung vị gồm cả bài trượt. Bản cũ có thể dừng ngay khi gặp tệp quá dài. Không nên diễn giải thời gian thấp khi trượt là chạy nhanh hơn.</p></article>
+<article><h3>Bài web ở chế độ Tự động</h3><p>Điểm gốc giữ nguyên. Lần chạy đầu gặp lỗi JavaScript do nút chưa có trong trang. Sau khi chuyển từ 2B sang 4B và sửa, Gọn vượt qua cả hai lần bấm, nhưng bộ chấm vẫn giữ lỗi của lần trước. Một phiên trình duyệt mới đã kiểm tra lại đúng các tệp cuối, tắt tự sửa, ghi nhận 0 → 1 → 2 và không có lỗi. Đây là kiểm tra sản phẩm cuối, không phải một lượt sinh mã mới.</p><p>Biên bản kiểm tra lại ở tests/preview-recheck-web-4.json. Bộ chấm đã được sửa để phân biệt lỗi ở từng lần mở trang cho các lượt chạy sau.</p></article>
+<h2>Kết quả từng bài</h2><p>Mở từng dòng để xem kết quả, model thực dùng và số lần Gọn phải sửa. Cột RAM cộng bộ nhớ thường trú của các tiến trình liên quan ở cùng thời điểm.</p>
+<p>Ghi chú kiểm tra lại ở trên áp dụng cho vòng 2. Sau đó, Gọn điều chỉnh thời điểm tải JavaScript và bỏ chỉ dẫn trùng lặp về CSS. Hai lượt chạy riêng bài web bằng 2B và 4B cùng bộ giữ riêng đều dùng bản trước khi thêm kiểm tra ID. Bản phát hành chạy lại đủ bảy bài ở chế độ Tự động.</p>
+<article><h3>Kiểm tra lại sau khi bổ sung đối chiếu ID</h3><p>Bài bật tắt ở bộ giữ riêng trượt do tên nút là flipBtn thay cho flip. Bản phát hành kiểm tra các ID do người dùng nêu và gửi lỗi cho model nếu thiếu. Kết quả dưới đây là lần thử lại sau khi biết lỗi. Điểm 3/4 của lượt độc lập không thay đổi.</p><div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Số lần sửa</th><th>Thời gian</th></tr></thead><tbody><tr><td>Bật, tắt và quay lại trạng thái ban đầu</td><td><strong class="pass">Đạt</strong></td><td>1</td><td>125,7 s</td></tr></tbody></table></div></article>
+<article><details open><summary>Bản phát hành · Tự động　<b>7/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>20,3 s</td><td>2,1 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>Không gọi</td><td>0</td><td>1</td><td>2,9 s</td><td>0,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>14,1 s</td><td>3,4 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>9,0 s</td><td>3,5 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>30,0 s</td><td>2,0 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>13,2 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>13,6 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+</details></article>
+<article><details open><summary>Bài kiểm tra giữ riêng · Tự động　<b>3/4</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Giữ thứ tự khi lọc số trùng</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>15,2 s</td><td>2,1 GiB</td></tr><tr><td>Sửa mô-đun có phép tính sai</td><td><strong class="pass">Đạt</strong></td><td>2B → 4B</td><td>2</td><td>1</td><td>28,5 s</td><td>3,5 GiB</td></tr><tr><td>Bật, tắt và quay lại trạng thái ban đầu</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>1</td><td>0</td><td>33,5 s</td><td>2,0 GiB</td></tr><tr><td>Express với dữ liệu khác</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>21,9 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+<p><b>Bật, tắt và quay lại trạng thái ban đầu</b>　Locator.click: Timeout 1800ms exceeded.
+Call log:
+  - waiting for locator(&quot;iframe&quot;).content_frame.locator(&quot;#flip&quot;)
+</p>
+</details></article>
+<article><details ><summary>Thử lại riêng bài web · 4B　<b>1/1</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>78,5 s</td><td>3,3 GiB</td></tr></tbody></table></div>
+</details></article>
+<article><details ><summary>Thử lại riêng bài web · 2B　<b>1/1</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>63,6 s</td><td>1,9 GiB</td></tr></tbody></table></div>
+</details></article>
+<article><details open><summary>Vòng 2 · Tự động　<b>6/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>24,9 s</td><td>2,1 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>Không gọi</td><td>0</td><td>1</td><td>9,6 s</td><td>0,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>26,9 s</td><td>3,4 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>17,7 s</td><td>3,5 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="fail">Trượt</strong></td><td>2B → 4B</td><td>2</td><td>1</td><td>146,3 s</td><td>3,4 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>67,2 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>49,2 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+<p><b>Bộ đếm và hai lần bấm</b>　[&quot;Cannot read properties of null (reading &#x27;addEventListener&#x27;)&quot;]</p>
+</details></article>
+<article><details ><summary>Vòng 2 · 4B　<b>7/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>24,9 s</td><td>3,5 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>Không gọi</td><td>0</td><td>1</td><td>3,9 s</td><td>0,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>18,3 s</td><td>3,5 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>20,8 s</td><td>3,4 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>85,3 s</td><td>3,4 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>30,6 s</td><td>3,4 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>34,6 s</td><td>3,5 GiB</td></tr></tbody></table></div>
+</details></article>
+<article><details ><summary>Vòng 2 · 2B　<b>6/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>37,9 s</td><td>2,1 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>Không gọi</td><td>0</td><td>1</td><td>11,6 s</td><td>0,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>19,4 s</td><td>2,1 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>20,0 s</td><td>2,1 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>2</td><td>1</td><td>55,2 s</td><td>2,0 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>31,9 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>33,6 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+<p><b>Bộ đếm và hai lần bấm</b>　Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.</p>
+</details></article>
+<article><details ><summary>Trước khi tối ưu · 4B　<b>6/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>11,6 s</td><td>3,4 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>1</td><td>14,1 s</td><td>3,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>13,7 s</td><td>3,5 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="fail">Trượt</strong></td><td>4B</td><td>0</td><td>0</td><td>0,0 s</td><td>0,4 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>55,5 s</td><td>3,4 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>2</td><td>1</td><td>50,6 s</td><td>3,4 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>2</td><td>1</td><td>47,7 s</td><td>3,5 GiB</td></tr></tbody></table></div>
+<p><b>Sửa hàm sau 405 dòng chú thích</b>　Tệp đang chọn quá dài cho model này. Hãy chia nhỏ tệp hoặc chọn 4B.</p>
+</details></article>
+<article><details ><summary>Trước khi tối ưu · 2B　<b>2/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>1</td><td>0</td><td>11,6 s</td><td>2,0 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>3</td><td>2</td><td>20,8 s</td><td>2,0 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>2</td><td>1</td><td>14,2 s</td><td>2,1 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>0</td><td>0</td><td>0,1 s</td><td>0,4 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>2</td><td>1</td><td>31,5 s</td><td>2,0 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>48,0 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>18,7 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+<p><b>Tổng số chẵn qua stdin</b>　(&#x27;6&#x27;, &#x27;Lỗi: cần nhập một dòng các số nguyên&#x27;)</p>
+<p><b>Sửa lời gọi hàm sai tên</b>　Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.</p>
+<p><b>Sửa đúng mô-đun, giữ nguyên main.py</b>　Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.</p>
+<p><b>Sửa hàm sau 405 dòng chú thích</b>　Tệp đang chọn quá dài cho model này. Hãy chia nhỏ tệp hoặc chọn 4B.</p>
+<p><b>Bộ đếm và hai lần bấm</b>　Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.</p>
+</details></article>
+<article><details ><summary>Vòng 1 · Tự động　<b>7/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>14,2 s</td><td>2,1 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>2B → 4B</td><td>2</td><td>1</td><td>26,9 s</td><td>3,5 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>16,2 s</td><td>3,5 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>17,7 s</td><td>3,5 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>37,1 s</td><td>2,0 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>20,3 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>16,6 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+</details></article>
+<article><details ><summary>Vòng 1 · 4B　<b>6/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="fail">Trượt</strong></td><td>4B</td><td>2</td><td>1</td><td>44,5 s</td><td>3,6 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>1</td><td>25,0 s</td><td>3,6 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>21,0 s</td><td>3,6 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>16,8 s</td><td>3,6 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>64,7 s</td><td>3,5 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>22,8 s</td><td>3,6 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>4B</td><td>1</td><td>0</td><td>31,6 s</td><td>3,6 GiB</td></tr></tbody></table></div>
+<p><b>Tổng số chẵn qua stdin</b>　Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.</p>
+</details></article>
+<article><details ><summary>Vòng 1 · 2B　<b>5/7</b></summary>
+<div class="scroll"><table><thead><tr><th>Tác vụ</th><th>Kết quả</th><th>Model</th><th>Lượt gọi</th><th>Lần sửa</th><th>Thời gian</th><th>Đỉnh đo</th></tr></thead><tbody><tr><td>Tổng số chẵn qua stdin</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>17,9 s</td><td>2,1 GiB</td></tr><tr><td>Sửa lời gọi hàm sai tên</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>2</td><td>1</td><td>20,1 s</td><td>1,9 GiB</td></tr><tr><td>Sửa đúng mô-đun, giữ nguyên main.py</td><td><strong class="fail">Trượt</strong></td><td>2B</td><td>1</td><td>0</td><td>13,1 s</td><td>2,0 GiB</td></tr><tr><td>Sửa hàm sau 405 dòng chú thích</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>9,0 s</td><td>2,1 GiB</td></tr><tr><td>Bộ đếm và hai lần bấm</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>32,5 s</td><td>2,0 GiB</td></tr><tr><td>Flask, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>14,7 s</td><td>2,0 GiB</td></tr><tr><td>Express, tiêu đề và API</td><td><strong class="pass">Đạt</strong></td><td>2B</td><td>1</td><td>0</td><td>30,5 s</td><td>2,1 GiB</td></tr></tbody></table></div>
+<p><b>Sửa lời gọi hàm sai tên</b>　Bản sửa làm mất kiểm thử assert. Chưa ghi đề xuất này.</p>
+<p><b>Sửa đúng mô-đun, giữ nguyên main.py</b>　Kết quả hoặc tệp không khớp kiểm thử độc lập.</p>
+</details></article>
+<h2>Cách đo và giới hạn</h2>
+<article><p>Đây là bộ kiểm thử cục bộ do dự án xây dựng. Mỗi cấu hình chạy một lượt mỗi đề. Bốn bài giữ riêng được chạy trước khi tinh chỉnh theo kết quả của chúng. Số bài này chưa đủ để suy rộng cho các dự án lớn hoặc xếp hạng model công khai.</p>
+<p>Thời gian tính từ lúc bấm chạy hoặc giao việc đến lúc Gọn trả quyền điều khiển, gồm nạp model, sinh mã, cài gói và tự sửa. Trình chấm độc lập tiếp tục kiểm tra đầu vào khác, nội dung tệp, thao tác trình duyệt và dữ liệu API. Thời gian chấm thêm không tính vào độ trễ của Gọn. Chỉ bài đạt đầy đủ mới có điểm.</p>
+<p>Đo RAM khoảng 350 ms một lần bằng Windows. Tổng gồm Gọn, llama-server, trình duyệt Chromium thử nghiệm, trình điều khiển Playwright và các tiến trình con. Tổng có thể đếm trùng vùng nhớ dùng chung và bỏ lỡ các đỉnh rất ngắn. Không bao gồm toàn bộ Windows. Một số lượt trùng thời gian kiểm tra bản ZIP và xử lý video trên máy. Không dùng chênh lệch nhỏ về tốc độ để xếp hạng.</p>
+<p>Bản cho máy 8 GB chỉ kèm Qwen3.5 2B. Chưa có phép đo trực tiếp trên máy vật lý 8 GB. Nên dùng các phép đo 2B để ước lượng tài nguyên và kiểm tra lại trên máy đích.</p>
+<p>Bộ chấm nằm trong tests/score.py. Nên dùng dự án thử và tài khoản Windows riêng cho bài chạy mã thật. Không đặt dữ liệu cá nhân vào dự án thử.</p></article>
+<footer>SHA-256 của CodeGon-Studio.exe　<code>78152f096b7b145113da58681918c7c06408e745386de471064ff0868ea1ba5c</code></footer></main></html>

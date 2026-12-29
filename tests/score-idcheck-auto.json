@@ -1,0 +1,30 @@
+{
+  "profile": "auto",
+  "sha256": "78152f096b7b145113da58681918c7c06408e745386de471064ff0868ea1ba5c",
+  "rows": [
+    {
+      "case": "toggle",
+      "seconds": 125.65,
+      "calls": [
+        "auto",
+        "auto"
+      ],
+      "models": [
+        "2B",
+        "4B"
+      ],
+      "repairs": 1,
+      "status": "Đã chạy index.html",
+      "passed": true,
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 2994.0,
+        "browser": 361.5,
+        "studio": 51.7,
+        "runtime": 13.4,
+        "sum": 3411.7,
+        "free": 13696.3
+      }
+    }
+  ]
+}

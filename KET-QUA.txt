@@ -1,0 +1,26 @@
+GỌN  |  Đo tại máy phát triển, ngày 28/12/2026
+
+Windows 10 Pro x64, Core i5-14400, Windows nhận 31,77 GiB RAM. llama.cpp CPU b13743, không dùng GPU. Một yêu cầu mỗi lần, không bật suy luận dài. Đã kiểm tra SHA-256 cả hai tệp Qwen3.5.
+
+KẾT QUẢ HỘI THOẠI NGẮN
+Ba câu hỏi cùng một cuộc trò chuyện cho từng model. Thời gian đến chữ đầu tính từ khi gửi câu hỏi sau khi model sẵn sàng. Tốc độ lấy từ predicted_per_second của llama.cpp. RAM là đỉnh working set của tiến trình llama-server, chưa tính Windows, trình duyệt hay ứng dụng khác.
+
+Model              Nạp lần đầu    Đến chữ đầu      Tốc độ sinh           RAM đỉnh
+Qwen3.5 2B Q5_K_M    2,61 s        0,23–0,34 s      16,8–18,2 token/s      1.564 MiB
+Qwen3.5 4B Q4_K_M    4,66 s        0,50–0,80 s       8,5–9,2 token/s       2.994 MiB
+
+Thời gian nạp tính cả kiểm tra SHA-256 và xử lý trước lời nhắc hệ thống. Cache đĩa của Windows có thể đã ấm. Tiến trình Go dùng thêm tối đa khoảng 14 MiB trong các mẫu này. Đây là mẫu đo nhỏ, không phải cam kết về tốc độ hoặc giới hạn RAM.
+
+LỊCH SỬ DÀI
+Bài 2B gửi chín cặp hỏi đáp dài. Sau khi lược bốn lượt đầu, truy vấn đầu có 2.576 token và cần 11,88 giây để bắt đầu trả lời. Ở câu tiếp, model dùng lại 2.584 token, xử lý thêm 26 token và hiện chữ đầu sau 0,34 giây. Đỉnh working set 1.565 MiB. Nếu đổi chủ đề, đổi model, lược lịch sử hoặc dỡ model, thời gian đọc lại có thể tăng.
+
+GIỚI HẠN
+Đã thử cả hai cấu hình trên cùng máy 32 GB. Đã kiểm thử quy tắc tự chọn khi giả lập thông số RAM 8 GB và giải nén chạy riêng bản 2B. Chưa đo trên thiết bị vật lý 8 GB. Bản 2B từng gọi sai người nhận và đổi ngày hẹn khi viết hộ. Bản 4B giữ đúng thông tin trong lượt thử này. Luôn kiểm tra các chi tiết quan trọng. Qwen4 35B chưa được chạy thử trong bản Chat, máy còn khoảng 16–17 GiB trống trước khi nạp, dưới ngưỡng 22 GiB đã đặt cho tùy chọn thử nghiệm.
+
+KIỂM TRA VÀ DỮ LIỆU
+• 8 kiểm thử Go đạt, gồm giả lập RAM thấp với tiến trình con, đếm token và kiểm soát truy cập. go vet và node --check đạt.
+• Chromium headless đã kiểm tra tin nhắn nhiều lượt, đổi 4B sang 2B, dừng giữa câu, xuất TXT, tải lại trang, giải phóng RAM và thoát. Không có yêu cầu ra ngoài máy trong bài thử.
+• tests/chat-results.json và tests/long-results.json lưu kết quả chi tiết. tests/chat.py và tests/long_chat.py chạy bằng Python 3.13 x64. tests/browser.py cần Playwright và Chromium. Các tệp cpu-*.txt là bài đo llama-bench riêng khi so số luồng CPU.
+• Chạy tests/package.py để tạo lại ZIP nhẹ, giải nén, kiểm tra tự chọn 2B và thử sinh một câu. Việc đóng gói sẽ ghi lại tệp CodeGon-Chat-8GB.zip.
+SHA-256 gói dung lượng 1.458.989.263 byte đã kiểm tra
+16c3fd2ba2d7402a4d97c8749440844ab61be52a7dbbf0d298395abee8f236e9

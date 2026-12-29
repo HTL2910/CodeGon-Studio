@@ -1,0 +1,38 @@
+"""End-to-end tasks with actual local inference and runtime feedback."""
+from agent import *
+with isolated(True) as (target,proc,url,post), sync_playwright() as play:
+    b,p,errors=ui(play,url)
+    p.set_default_timeout(220000)
+    p.wait_for_selector('.ready',state='attached')
+    p.click('.examples summary')
+    p.click('#pyIdea')
+    p.click('#send')
+    p.wait_for_selector('#createProject:enabled',state='attached')
+    print('Python task',p.text_content('#activity'),p.inner_text('#output'))
+    assert str(time.localtime().tm_year+1) in p.inner_text('#output') and 'Chạy xong' in p.inner_text('#exitStatus')
+    p.fill('#expected','12')
+    p.fill('#source','def double(n):\n    return n * 2\n\nassert double(5) == 10\nprint(doubl(6))')
+    p.click('#run')
+    p.wait_for_selector('#createProject:enabled',state='attached')
+    print('AFTER REPAIR',p.text_content('#activity'),p.inner_text('#output'),p.input_value('#source'))
+    p.screenshot(path=str(ROOT/'tests'/'repair.png'))
+    assert '12' in p.inner_text('#output')
+    assert 'assert double(5)' in p.input_value('#source')
+    assert 'Sửa lỗi lần' in p.text_content('#activity')
+    make(p,'#createProject','Dem so')
+    p.click('#webIdea')
+    p.click('#send')
+    p.wait_for_selector('#createProject:enabled',state='attached')
+    print('WEB',p.text_content('#activity'),p.inner_text('#output'))
+    p.screenshot(path=str(ROOT/'tests'/'preview.png'))
+    assert (target/'Projects'/'Dem so'/'index.html').exists()
+    assert p.locator('#canvas iframe').count()
+    button=p.frame_locator('#canvas iframe').locator('button').first
+    before=p.frame_locator('#canvas iframe').locator('body').inner_text()
+    button.click()
+    after=p.frame_locator('#canvas iframe').locator('body').inner_text()
+    print('Interaction',before,after)
+    assert before!=after
+    print('Peak engine MiB',chat.peak(chat.engine_pid(proc.pid)), 'peak app',chat.peak(proc.pid))
+    assert not errors,errors
+    b.close()

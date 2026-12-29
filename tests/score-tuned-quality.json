@@ -1,0 +1,155 @@
+{
+  "profile": "quality",
+  "sha256": "00ecefaabeec6f5ef4a0f9dc253e5a410c5149d82cb7212ac30957876df85e88",
+  "rows": [
+    {
+      "case": "io",
+      "seconds": 44.5,
+      "calls": [
+        "quality",
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 1,
+      "status": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "passed": false,
+      "problem": "Vẫn còn lỗi. Xem Đầu ra hoặc hoàn tác.",
+      "mib": {
+        "model": 2994.6,
+        "browser": 638.8,
+        "studio": 52.2,
+        "runtime": 13.4,
+        "sum": 3697.6,
+        "free": 7939.0
+      }
+    },
+    {
+      "case": "repair",
+      "seconds": 24.99,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 1,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 2994.0,
+        "browser": 656.0,
+        "studio": 52.1,
+        "runtime": 13.4,
+        "sum": 3698.0,
+        "free": 7855.6
+      }
+    },
+    {
+      "case": "module",
+      "seconds": 21.01,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 2994.6,
+        "browser": 660.2,
+        "studio": 52.4,
+        "runtime": 13.4,
+        "sum": 3720.5,
+        "free": 7012.6
+      }
+    },
+    {
+      "case": "large",
+      "seconds": 16.81,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "mib": {
+        "model": 2994.0,
+        "browser": 651.6,
+        "studio": 52.5,
+        "runtime": 13.4,
+        "sum": 3710.8,
+        "free": 9448.6
+      }
+    },
+    {
+      "case": "web",
+      "seconds": 64.73,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy index.html",
+      "passed": true,
+      "mib": {
+        "model": 2994.3,
+        "browser": 557.5,
+        "studio": 51.9,
+        "runtime": 13.4,
+        "sum": 3614.1,
+        "free": 12802.5
+      }
+    },
+    {
+      "case": "flask",
+      "seconds": 22.84,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy app.py",
+      "passed": true,
+      "mib": {
+        "model": 2992.3,
+        "browser": 555.3,
+        "studio": 52.1,
+        "runtime": 79.1,
+        "sum": 3671.7,
+        "free": 11496.0
+      }
+    },
+    {
+      "case": "node",
+      "seconds": 31.6,
+      "calls": [
+        "quality"
+      ],
+      "models": [
+        "4B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy server.js",
+      "passed": true,
+      "mib": {
+        "model": 2992.0,
+        "browser": 554.6,
+        "studio": 51.9,
+        "runtime": 136.2,
+        "sum": 3731.1,
+        "free": 10536.5
+      }
+    }
+  ]
+}

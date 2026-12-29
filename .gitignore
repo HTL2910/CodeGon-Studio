@@ -1,0 +1,24 @@
+# Heavy local binaries, models, runtimes & user data (never commit)
+models/
+engine/
+native/
+python/
+Projects/
+.gon-data/
+.envs/
+
+# Executables, libraries & archives
+*.exe
+*.exe~
+*.dll
+*.gguf
+*.wasm
+*.zip
+
+# Test artifacts & caches
+tests/server.log
+tests/npm-seed/node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

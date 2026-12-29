@@ -1,0 +1,133 @@
+body:not(.agent) #workspace{display:none}
+#projectPanel:popover-open{display:flex;flex-direction:column;width:min(318px,94vw);max-height:min(620px,80dvh);font-size:14px}
+#projectPanel>button,.projectPicker{padding:9px 11px;gap:10px;flex:none}
+#projectPanel>button svg{width:17px}
+#projectPanel:has(#location:empty) :is(#tree,.filesHead,.paths){display:none}
+.projectPicker{display:flex;align-items:center;position:relative;gap:8px;padding:8px 11px;margin-top:3px;font-weight:600;border-radius:7px}
+.projectPicker span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.projectPicker svg{width:17px;color:var(--green)}
+.projectPicker svg:last-of-type{margin-left:auto}
+.projectPicker:hover{background:#deebe1}
+#location{font-size:11px;color:#687c72;overflow-wrap:anywhere;padding:3px 10px;line-height:1.4;max-height:48px;overflow:auto;user-select:all}
+.paths,.filesHead,.panelTop,.bar,.fileTop{display:flex;align-items:center;gap:6px}
+.paths{justify-content:space-between;margin-bottom:5px}
+#projectPanel :is(.paths,.filesHead) button,.bar button,.panelTop button,.codeRun{font-size:12.5px;padding:6px 8px;gap:6px}
+.paths button,.filesHead button,.panelTop button{color:#4e695d}
+#projectPanel :is(.paths,.filesHead) svg,.bar svg,.panelTop svg,.codeRun svg{width:16px;height:16px}
+.filesHead{padding-top:6px;border-top:1px solid #dae6dc}
+.filesHead h2{margin:0 auto 0 6px}
+#tree{min-height:50px;overflow:auto;scrollbar-width:thin;font-size:13px}
+#tree button{width:100%;text-align:left;padding:7px 6px;gap:6px;white-space:nowrap;border-radius:8px;font-size:13px}
+#tree svg{width:16px;height:16px;color:#70847a}
+#tree button span{overflow:hidden;text-overflow:ellipsis}
+#tree .chosen{background:#dcebe1;color:var(--green);font-weight:600}
+#tree .chosen svg{color:var(--green)}
+#tree p{color:var(--muted);margin:8px 6px}
+#studio{display:flex;flex:1;min-height:0}
+.tasks{flex:1}
+.tasks,#workspace{display:flex;flex-direction:column;min-width:0;min-height:0}
+.panelTop,.bar{height:50px;padding:0 14px;border-bottom:1px solid var(--line);font-size:14px;flex:none}
+.panelTop{height:52px;gap:4px;padding:0 10px;container-type:inline-size}
+#quickOpen{margin-right:auto;min-width:0;font-weight:600;font-size:14px}
+#quickOpen svg:last-child{width:14px}
+.views{display:flex;gap:2px;flex:none;padding:3px;background:#f1f5f1;border-radius:10px}
+.views button{color:#547165;padding:4px 9px;border-radius:8px}
+.views button.selected{background:white;box-shadow:0 1px 3px #09251919;color:var(--green);font-weight:600}
+.panelTop #run{color:white;font-size:13px;padding:6px 10px;margin-inline:6px 0;border-radius:8px}
+.panelTop :is(#runOptions,#closeWorkspace){padding:7px;color:var(--muted)}
+.panelTop :is(#runOptions,#closeWorkspace) svg{width:18px;height:18px}
+#workspace.empty .views,#workspace.empty #run,#saveFile:disabled,#workspace.noProject .console{display:none}
+#saveFile{color:var(--green);font-weight:600}
+#runMenu{width:207px}
+#runMenu :is(button,label){display:flex;width:100%;gap:8px;padding:9px 10px;font-size:14px;align-items:center;cursor:pointer}
+#runMenu .picker:before{content:"Ngôn ngữ";color:var(--muted);margin-right:auto}
+#runMenu #undo{white-space:nowrap}
+#runMenu .autoFix{margin:0}
+@container(max-width:540px){.panelTop .views span{display:none}}
+@container(max-width:390px){#quickOpen svg:last-child{display:none}.panelTop button{padding-inline:5px}.panelTop #run{margin:0;padding-inline:6px}}
+ .events{font-size:13px;overflow-wrap:anywhere}
+.events p{margin:7px 0;white-space:pre-wrap}
+.events .event{display:flex;align-items:flex-start;gap:8px;color:var(--muted)}
+.events .event svg{width:16px;height:16px;margin-top:3px}
+.events .problem{color:#a0462c}
+.events .done{color:#40715f;font-weight:600}
+.events pre{white-space:pre-wrap;overflow:auto;font:12px/1.55 Consolas,monospace;color:#f5f3ee;background:#18332c;padding:10px;border-radius:10px;max-height:190px;margin:10px 0}
+.events details{font-size:12px;margin-bottom:10px;color:var(--muted)}
+#agentStatus{font-size:12px;color:#497463;margin:0 0 8px 3px;overflow-wrap:anywhere}
+.autoFix{font-size:12px;display:flex;align-items:center;gap:5px;margin-top:9px;color:#50655b}
+input[type=checkbox]{accent-color:var(--green)}
+#workspace{background:#fff;flex:0 0 54%;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:10px 10px 10px 0}
+.bar button{font-weight:500;border-radius:8px}
+.bar button.selected{background:#e8f3ec;color:var(--green)}
+#stdinToggle{margin-left:auto}
+
+#pageEditor,#canvas{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#canvas iframe{border:0;width:100%;height:100%;background:white}
+.blank{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:#fff;padding:16px;z-index:1;overflow:auto}
+.blank .paper{display:grid;place-items:center;color:var(--green);background:#e5f1e9;border-radius:17px;width:62px;height:62px;margin-bottom:18px}
+.blank svg:not(.vista){width:30px;height:30px}
+.blank strong{font:400 clamp(23px,2.1vw,30px) "Times New Roman",serif;letter-spacing:-.4px}
+.blank .blankActions svg:not(.vista),.blank #firstFile svg:not(.vista){width:16px;height:16px}
+.blank .blankActions button:first-child,.blank #firstFile{background:var(--green);color:white}
+.blank .blankActions button:first-child:hover,.blank #firstFile:hover{background:#0a5541}
+.examples{margin-top:15px;font-size:13px;color:var(--muted)}
+.examples summary{cursor:pointer}
+.examples .ideas{margin-top:10px}
+.blank button{justify-content:center}
+.blank p{max-width:365px;font-size:14px;color:var(--muted);margin:6px auto 20px}
+.blank button{font-size:13px;border:1px solid #cddbd0;margin:3px;padding:8px 12px;color:var(--green)}
+.fileTop{justify-content:space-between;background:#f6f8f7;padding:7px 16px;border-bottom:1px solid #e8edea;font-size:12.5px;color:#526b61;overflow-wrap:anywhere}
+#lineCount{white-space:nowrap}
+#source{flex:1;max-height:none;min-height:0;font:14px/1.65 Consolas,monospace;padding:12px 17px;tab-size:4;color:#192f31;white-space:pre}
+.console{height:28%;min-height:130px;display:flex;flex-direction:column;border-top:1px solid var(--line);background:#f9fbf9}
+.console .bar{height:40px;font-size:13px}
+#exitStatus{font-size:12px;color:#28755a;font-weight:500}
+#exitStatus.bad{color:#a3361b}
+#output,#stdin{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:11px 15px;flex:1;min-height:0;font:13px/1.6 Consolas,monospace;color:#273e34;user-select:text}
+#stdin{background:#fff;border-bottom:1px solid var(--line);flex:none;min-height:40px;height:50px}
+#expected{border:0;border-bottom:1px solid var(--line);font:13px 'Segoe UI',sans-serif;padding:6px 15px}
+.console:not(.folded):not(.term):has(#expected:not([hidden])){min-height:200px}
+.codeRun{display:flex;margin-top:6px;border:1px solid #c3d9cb;color:var(--green);font-weight:600}
+#studio button:disabled{opacity:.45}
+#console.folded{height:39px;min-height:39px}
+#console.folded>:not(.bar),#console.folded :is(#termActions,#foldConsole){display:none}
+#console.folded .bar{border-bottom:0}
+#console.folded .bar button:not(:hover){background:transparent;color:var(--muted)}
+#console #fix:disabled{display:none}
+#foldConsole{margin-left:4px}
+#console .bar button{white-space:nowrap}
+#console .bar{flex:none}
+.ideas{display:grid;grid-template-columns:auto auto}
+#taskTimer:empty{display:none}
+#taskTimer{font-size:12px;margin-left:4px;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.autoFix{line-height:1.4}
+#serverState{max-width:52%}
+.ideas button{justify-content:center}
+#serverBar,#termActions,#termForm,#termActions label{display:flex;align-items:center;gap:8px}
+#serverBar{flex:none;background:#eaf5ee;border-bottom:1px solid #d3e8d9;color:var(--green);font-size:12px;padding:4px 14px;min-width:0}
+#serverState,#serverLink{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#serverLink{color:var(--green);font-family:Consolas,monospace;text-underline-offset:3px}
+#stopServer{margin-left:auto;font-size:12px;white-space:nowrap;padding:4px 7px}
+#stopServer svg{width:14px;height:14px}
+.console .bar{overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+#termActions{margin-left:auto;font-size:12px;gap:3px}
+#termActions label{gap:3px;margin-right:6px;cursor:pointer}
+.console.term{height:37%;min-height:165px}
+.console.term :is(#stdinToggle,#output,#stdin,#expected,#fix,#exitStatus){display:none}
+#terminal{flex:1;min-height:0;display:flex;flex-direction:column;background:#132c27;color:#dbf7e6;font:13px/1.55 Consolas,monospace}
+#termLog{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:12px 16px;font:inherit;scrollbar-width:thin}
+#termForm{border-top:1px solid #304b45;background:#1a3831;padding:7px 12px 7px 16px;color:#9ce5bc}
+#termForm button{font:600 12px 'Segoe UI',sans-serif;border-radius:7px;padding:6px 10px}
+#command{flex:1;min-width:0;background:transparent;color:white;font:inherit;border:0;outline:none}
+#command::placeholder{color:#adc5bb}
+#termForm:focus-within{border-color:#719287}
+#termTab.live:after{content:'';width:7px;height:7px;border-radius:50%;background:#299969}
+#localMode.online{color:#975b12}
+@media(max-width:1120px){#termActions{gap:1px}#workspace .console .bar{padding-inline:5px;gap:2px}#termTab svg{display:none}#serverBar{padding-inline:6px}}
+@media(max-width:760px){
+ .agent #studio{flex-direction:column;overflow:auto}
+ .agent .tasks{flex:0 0 100%;min-height:300px}
+ .agent #workspace{flex:0 0 calc(100dvh - 12px);min-height:360px;margin:6px}
+ #workspace .bar{padding-inline:6px;gap:2px} .panelTop{padding-inline:6px}
+}
+@media(max-width:420px){#workspace .bar #termTab svg{display:none}#workspace .bar button{font-size:12px}#exitStatus{font-size:11px}}

@@ -1,0 +1,28 @@
+{
+  "profile": "lite",
+  "sha256": "740de2ddd0e1ebeb33b32e99c4e5dd92e2bc36e3365e127d75e325b9de94d887",
+  "rows": [
+    {
+      "case": "web",
+      "seconds": 63.61,
+      "calls": [
+        "lite"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy index.html",
+      "passed": true,
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 1561.8,
+        "browser": 359.7,
+        "studio": 50.7,
+        "runtime": 13.4,
+        "sum": 1974.3,
+        "free": 12387.6
+      }
+    }
+  ]
+}

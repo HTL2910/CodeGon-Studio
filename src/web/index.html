@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gọn · Trợ lý ngoại tuyến</title>
+  <link rel="icon" href="/gon.svg">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/agent.css">
+  <link rel="stylesheet" href="/desk.css">
+  <script src="/intent.js" defer></script>
+  <script src="/chat.js" defer></script>
+  <script src="/memory.js" defer></script>
+  <script src="/terminal.js" defer></script>
+  <script src="/planner.js" defer></script>
+  <script src="/tools.js" defer></script>
+  <script src="/agent.js" defer></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+  <symbol id="dots" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3.5"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h9m5 0h4M3 17h4m5 0h9"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></symbol>
+  <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="clip" viewBox="0 0 24 24"><path d="m9 13 8-8a3 3 0 0 1 4 4L10 20a5 5 0 0 1-7-7L14 2m-2 8-5 5a1 1 0 0 0 2 2l8-8"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2z"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M6 8v8m0-1c1-4 12 0 12-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 4v16"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-12 8.5L3 21l1.2-4.6A9 9 0 1 1 21 12Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v7a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-7l-3 3m0-6v6h6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><rect fill="currentColor" stroke="none" x="5" y="5" width="14" height="14" rx="3"/></symbol>
+  <symbol id="length" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h8"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8a2 2 0 0 0 0-3l-2-2a2 2 0 0 0-3 0ZM14 5l5 5"/></symbol>
+  <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9h-6Zm1 3h4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-2-2-6-2-10-2v14c4 0 8 0 10 2 2-2 6-2 10-2V4c-4 0-8 0-10 2Zm0 0v14"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+  <symbol id="power" viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 9 4 0 9-3 13-9 16C6 19 3 15 3 6c4-1 7-2 9-4ZM8 12l3 3 5-6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+ </defs>
+</svg>
+<button id="shade" aria-label="Đóng thanh bên"></button>
+<aside>
+ <div class="brand">Gọn<button class="icon" id="collapse" aria-label="Thu gọn thanh bên"><svg><use href="#panel"/></svg></button><button class="icon mobile" id="hide" aria-label="Đóng thanh bên"><svg><use href="#close"/></svg></button></div>
+ <button id="new"><svg><use href="#plus"/></svg>Trò chuyện mới</button>
+ <button id="coding" title="Mở dự án"><svg><use href="#folder"/></svg>Dự án</button>
+ <div id="recentProjects"></div>
+ <div id="projectHeading" hidden><button id="historyTitle" title="Mở dự án"></button><button id="newInProject" aria-label="Chat mới trong dự án" title="Chat mới trong dự án"><svg><use href="#plus"/></svg></button></div>
+ <h2 id="recents">Gần đây</h2>
+ <nav id="history" aria-label="Lịch sử"></nav>
+ <label class="search"><svg><use href="#magnifier"/></svg><input type="search" id="findChat" placeholder="Tìm hội thoại" aria-label="Tìm cuộc trò chuyện" title="Tìm trong nhóm hiện tại (Ctrl+K)"><kbd>Ctrl K</kbd></label>
+ <button id="deviceButton" popovertarget="deviceMenu" aria-label="Model, bộ nhớ và thoát ứng dụng" title="Cài đặt Gọn">
+  <span class="private" id="localMode"><svg><use href="#shield"/></svg>Ngoại tuyến</span>
+  <svg><use href="#sliders"/></svg>
+ </button>
+ <div id="deviceMenu" class="popup" popover>
+ <div class="device">
+  <div class="engine"><i></i><span id="engine">Đang kết nối…</span></div>
+  <div id="ram">Đang đo RAM…</div><progress id="mem" max="100" value="0" aria-label="RAM đã dùng"></progress>
+  <button id="release" disabled><svg><use href="#cpu"/></svg>Giải phóng RAM</button>
+ </div>
+ <button id="quit"><svg><use href="#power"/></svg>Thoát ứng dụng</button>
+ </div>
+</aside>
+<main>
+ <section id="studio">
+  <section class="tasks">
+ <header>
+  <button id="toggle" class="icon" aria-label="Ẩn hoặc hiện thanh bên" title="Thanh bên"><svg><use href="#panel"/></svg></button>
+  <button id="talk" title="Chỉ hiện hội thoại"><span id="chatTitle">Trò chuyện mới</span></button>
+  <button id="export" class="icon" aria-label="Lưu cuộc trò chuyện dạng TXT" title="Lưu cuộc trò chuyện dạng TXT" hidden><svg><use href="#save"/></svg></button>
+ </header>
+   <section id="scroll">
+    <div id="thread" role="log" aria-label="Tin nhắn"></div>
+    <div id="welcome"><h1><img src="/gon.svg" alt="">Hôm nay bạn muốn làm gì?</h1></div>
+   </section>
+   <div id="dock">
+    <div id="ramWarning" class="error" hidden>Cần 3 GiB RAM trống để nạp AI. Bạn vẫn có thể sửa tệp và chạy mã.</div>
+    <div id="saveWarning" class="error" role="alert" hidden></div>
+    <div id="pickerWait" hidden><span>Chọn thư mục trong Windows</span><button id="showPicker">Hiện cửa sổ</button><button id="cancelPicker">Hủy</button></div>
+    <div id="agentStatus" role="status"></div>
+    <span id="taskTimer"></span>
+  <div id="notice" role="status" hidden></div>
+  <div class="compose">
+   <input id="documentInput" type="file" hidden accept=".txt,.md,.py,.js,.ts,.json,.csv,.html,.css,.go,.jsx,.tsx,.mjs,.cjs,.yml,.yaml,.log,.xml,.rs,.c,.cpp,.java,.sql">
+   <div id="fileChip" hidden><svg><use href="#clip"/></svg><span id="fileLabel"></span><button id="forgetFile" class="icon" aria-label="Gỡ tệp"><svg><use href="#close"/></svg></button></div>
+   <div id="intentHint" hidden></div>
+   <div id="contextBar" hidden><button id="attachment"><svg><use href="#folder"/></svg><span id="attachedName"></span></button><button id="detach" class="icon" aria-label="Bỏ chọn dự án" title="Bỏ chọn dự án"><svg><use href="#close"/></svg></button></div>
+   <textarea id="query" rows="2" maxlength="16000" placeholder="Nhắn cho Gọn…" aria-label="Tin nhắn" autofocus></textarea>
+   <div class="tools">
+    <div class="more">
+     <button class="icon" id="more" title="Công cụ" aria-label="Công cụ" aria-expanded="false" aria-controls="toolsMenu"><svg><use href="#plus"/></svg></button>
+     <div id="toolsMenu" hidden>
+      <button id="attachText" title="Tệp văn bản hoặc mã nguồn UTF-8"><svg><use href="#clip"/></svg>Đính kèm tệp</button>
+      <button data-tool="openFolder"><svg><use href="#folder"/></svg>Mở thư mục</button>
+      <button data-tool="createProject"><svg><use href="#branch"/></svg>Tạo dự án Git</button>
+      <button data-tool="editTab"><svg><use href="#code"/></svg>Mã nguồn</button>
+      <button data-tool="previewTab"><svg><use href="#eye"/></svg>Preview</button>
+      <button data-tool="termTab"><svg><use href="#cpu"/></svg>Terminal</button>
+    <label class="picker length"><svg><use href="#length"/></svg><span id="lengthName">Dài</span><svg><use href="#down"/></svg>
+     <select id="limit" aria-label="Giới hạn câu trả lời"><option value="256">Ngắn · 256 token</option><option value="512">Vừa phải · 512 token</option><option value="1024" selected>Dài · 1.024 token</option><option value="2048">Ứng dụng · 2.048 token</option></select>
+    </label>
+      <label class="menuToggle menuSep"><input type="checkbox" id="thinking">Suy luận sâu</label>
+      <label class="menuToggle"><input type="checkbox" id="agentAuto">Agent tự chủ</label>
+      <label class="menuToggle"><input type="checkbox" id="readOnly">Chỉ trò chuyện</label>
+     </div>
+    </div>
+    <button type="button" id="agentToggle" class="modePill" aria-pressed="false" title="Bật hoặc tắt chế độ Agent tự chủ nhiều bước"><svg><use href="#cpu"/></svg><span>Agent</span></button>
+    <span id="readBadge" hidden>Chỉ trò chuyện</span>
+    <button type="button" id="thinkBadge" class="chipBtn" hidden title="Bấm để tắt Suy luận sâu">Suy luận ×</button>
+    <span id="counter"></span>
+  <label class="picker model"><span id="modelName">Tự động</span><svg><use href="#down"/></svg>
+   <select id="model" aria-label="Chọn model">
+    <option value="auto">Tự động theo RAM</option>
+    <option value="quality">Qwen3.5 4B · Chất lượng</option>
+    <option value="lite">Qwen3.5 2B · Nhanh, nhẹ</option>
+    <option value="original">Qwen4 35B Q3 · Thử nghiệm, cần 22 GiB trống</option>
+   </select>
+  </label>
+
+    <button class="primary" id="send" aria-label="Gửi" title="Gửi (Enter)" disabled><svg><use href="#up"/></svg></button>
+   </div>
+  </div>
+  <div id="ideas">
+   <button data-prompt="Giúp mình viết một tin nhắn "><svg><use href="#pen"/></svg>Viết</button>
+   <button data-prompt="Hãy giải thích thật dễ hiểu về "><svg><use href="#book"/></svg>Học</button>
+   <button data-prompt="Cùng mình lên ý tưởng cho "><svg><use href="#bulb"/></svg>Lên ý tưởng</button>
+   <button id="startCode"><svg><use href="#code"/></svg>Lập trình</button>
+  </div>
+ </div>
+ <footer>Lịch sử được lưu trên máy này.</footer>
+ </section>
+  <section id="workspace" aria-label="Không gian làm việc">
+   <div class="panelTop">
+    <button id="quickOpen" title="Dự án và tệp" popovertarget="projectPanel"><svg><use href="#folder"/></svg><span id="workspaceTitle">Dự án</span><svg><use href="#down"/></svg></button>
+    <div class="views">
+     <button id="editTab" title="Mã nguồn"><svg><use href="#code"/></svg><span>Mã</span></button>
+     <button id="previewTab" title="Xem trước"><svg><use href="#eye"/></svg><span>Preview</span></button>
+    </div>
+    <button id="saveFile" title="Lưu tệp (Ctrl+S)">Lưu</button>
+    <button id="run" class="primary" title="Chạy ngay (Ctrl+Enter)"><svg><use href="#play"/></svg>Chạy</button>
+    <button id="runOptions" popovertarget="runMenu" title="Tùy chọn chạy" aria-label="Tùy chọn chạy"><svg><use href="#dots"/></svg></button>
+    <button id="closeWorkspace" title="Ẩn không gian làm việc" aria-label="Ẩn không gian làm việc"><svg><use href="#close"/></svg></button>
+   </div>
+   <section id="projectPanel" class="popup" popover aria-label="Dự án và tệp">
+ <button id="openFolder"><svg><use href="#folder"/></svg>Mở thư mục</button>
+ <button id="createProject"><svg><use href="#branch"/></svg>Tạo dự án Git</button>
+
+  <label class="projectPicker"><svg><use href="#branch"/></svg><span id="repoTitle">Chọn dự án</span><svg><use href="#down"/></svg><select id="projects" aria-label="Dự án trên máy"></select></label>
+  <div id="location"></div>
+  <div class="paths"><button id="copyPath" title="Sao chép đường dẫn thư mục"><svg><use href="#copy"/></svg>Đường dẫn</button><button id="reloadRepo" class="icon" title="Tải lại từ đĩa" aria-label="Tải lại từ đĩa"><svg><use href="#refresh"/></svg></button></div>
+  <div class="filesHead"><h2>Tệp dự án</h2><button id="addFile" title="Tạo tệp" aria-label="Tạo tệp"><svg><use href="#file"/></svg>+</button><button id="addDir" title="Tạo thư mục" aria-label="Tạo thư mục"><svg><use href="#folder"/></svg>+</button></div>
+  <div id="tree"></div>
+
+   </section>
+   <div id="runMenu" class="popup" popover>
+    <button id="undo" title="Hoàn tác lần ghi gần nhất"><svg><use href="#refresh"/></svg>Hoàn tác</button>
+   <div class="settings"><label class="picker"><span id="langText">Tự chọn</span><svg><use href="#down"/></svg><select id="lang" aria-label="Loại dự án"><option value="auto">Tự chọn</option><option value="python">Python</option><option value="pynative">Python 3.13 (máy)</option><option value="web">Web</option><option value="pyweb">Python → Web</option><option value="flask">Flask</option><option value="node">Node.js</option></select></label>
+    <label class="autoFix"><input id="autoFix" type="checkbox" checked>Tự sửa lỗi</label></div>
+   </div>
+   <div id="serverBar" hidden><span id="serverState" role="status"></span><a id="serverLink" target="_blank" rel="noopener noreferrer" hidden></a><button id="stopServer"><svg><use href="#stop"/></svg>Dừng server</button></div>
+   <div id="pageEditor">
+    <div class="blank" id="blank">
+     <div class="paper"><svg><use href="#code"/></svg></div>
+     <strong id="blankTitle">Bắt đầu một dự án</strong>
+     <p id="blankText">Chọn thư mục trên máy hoặc thử một yêu cầu mẫu trong cuộc trò chuyện.</p>
+     <div class="blankActions"><button data-tool="openFolder"><svg><use href="#folder"/></svg>Mở thư mục</button><button data-tool="createProject"><svg><use href="#plus"/></svg>Tạo dự án</button></div>
+     <button id="firstFile" data-tool="addFile"><svg><use href="#plus"/></svg>Tạo tệp</button>
+     <details class="examples"><summary>Thử một ví dụ</summary>
+     <div class="ideas"><button id="pyIdea">Python · Năm mới</button><button id="webIdea">Web · Bộ đếm</button>
+      <button id="flaskIdea">Flask · Trang chào</button><button id="nodeIdea">Node.js · API</button></div></details>
+    </div>
+    <div class="fileTop"><span id="fileTitle"></span><span id="lineCount"></span></div>
+    <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="Mã nguồn"></textarea>
+   </div>
+   <div id="canvas" hidden></div>
+   <div class="console folded" id="console">
+    <div class="bar">
+     <button class="selected" id="outputTab">Đầu ra</button>
+     <button id="termTab" title="Terminal PowerShell (Ctrl + `)"><svg><use href="#code"/></svg>Terminal</button>
+     <span id="exitStatus"></span><button id="stdinToggle">Nhập / kiểm thử</button><button id="fix" title="Nhờ Gọn sửa lỗi vừa ghi nhận">Sửa lỗi</button>
+     <div id="termActions" hidden><label title="Cho phép npm và pip tải gói chưa có trên máy"><input type="checkbox" id="online">Tải gói online</label><button id="termClear">Xóa màn hình</button><button id="termStop" disabled>Dừng</button></div>
+     <button id="foldConsole" title="Thu gọn bảng kết quả" aria-label="Thu gọn bảng kết quả"><svg><use href="#down"/></svg></button>
+    </div>
+    <input id="expected" hidden aria-label="Đầu ra phải chứa" placeholder="Kiểm thử Python · đầu ra phải chứa…" maxlength="500">
+    <textarea id="stdin" rows="2" hidden placeholder="Dữ liệu cho input(), mỗi giá trị một dòng" aria-label="Dữ liệu nhập Python"></textarea>
+    <pre id="output" tabindex="0" aria-label="Kết quả chạy">Kết quả chạy thật sẽ hiện ở đây.</pre>
+    <div id="terminal" hidden>
+     <pre id="termLog" tabindex="0" aria-label="Nhật ký PowerShell"></pre>
+     <form id="termForm" autocomplete="off"><span id="prompt">PS ›</span>
+      <input type="text" id="command" aria-label="Lệnh PowerShell" placeholder="Nhập lệnh rồi nhấn Enter" spellcheck="false" maxlength="4096">
+      <button id="termSend" class="primary">Chạy lệnh</button>
+     </form>
+    </div>
+   </div>
+  </section>
+ </section>
+</main>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

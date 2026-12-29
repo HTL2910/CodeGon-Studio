@@ -1,0 +1,97 @@
+{
+  "profile": "auto",
+  "sha256": "740de2ddd0e1ebeb33b32e99c4e5dd92e2bc36e3365e127d75e325b9de94d887",
+  "rows": [
+    {
+      "case": "order",
+      "seconds": 15.15,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 1561.7,
+        "browser": 489.8,
+        "studio": 50.4,
+        "runtime": 13.4,
+        "sum": 2115.3,
+        "free": 16221.6
+      }
+    },
+    {
+      "case": "fix2",
+      "seconds": 28.5,
+      "calls": [
+        "auto",
+        "auto"
+      ],
+      "models": [
+        "2B",
+        "4B"
+      ],
+      "repairs": 1,
+      "status": "Đã chạy main.py",
+      "passed": true,
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 2994.7,
+        "browser": 488.1,
+        "studio": 52.2,
+        "runtime": 13.4,
+        "sum": 3548.0,
+        "free": 14916.8
+      }
+    },
+    {
+      "case": "toggle",
+      "seconds": 33.51,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy index.html",
+      "passed": false,
+      "problem": "Locator.click: Timeout 1800ms exceeded.\nCall log:\n  - waiting for locator(\"iframe\").content_frame.locator(\"#flip\")\n",
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 1561.9,
+        "browser": 390.1,
+        "studio": 51.2,
+        "runtime": 13.4,
+        "sum": 2016.2,
+        "free": 16642.1
+      }
+    },
+    {
+      "case": "api2",
+      "seconds": 21.89,
+      "calls": [
+        "auto"
+      ],
+      "models": [
+        "2B"
+      ],
+      "repairs": 0,
+      "status": "Đã chạy server.js",
+      "passed": true,
+      "prior_preview_errors": [],
+      "mib": {
+        "model": 1561.8,
+        "browser": 391.5,
+        "studio": 51.8,
+        "runtime": 134.9,
+        "sum": 2112.7,
+        "free": 15077.8
+      }
+    }
+  ]
+}

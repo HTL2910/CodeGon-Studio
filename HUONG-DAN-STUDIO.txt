@@ -1,0 +1,66 @@
+GỌN STUDIO  |  Windows x64
+
+BẮT ĐẦU
+
+Giải nén cả thư mục vào nơi được phép ghi, ví dụ C:\Gon. Mở Gon.exe. Trình duyệt mở một địa chỉ 127.0.0.1 riêng cho phiên. Hãy giữ các thư mục models, engine, native, python và Licenses cạnh tệp EXE. Bản EXE chưa ký chứng thư nhà phát hành.
+
+• Bắt đầu bằng một tin nhắn. Chat và lập trình dùng chung ô nhập. Bấm dấu + để đính kèm tệp, mở thư mục, chọn độ dài câu trả lời hoặc bật Chỉ trò chuyện. Dùng Ctrl+K để tìm trong các cuộc trò chuyện của tab.
+• Bấm Dự án ở thanh bên hoặc Lập trình dưới ô nhập để mở bảng bên phải. Khi bảng mở, thanh bên tự thu gọn. Bấm biểu tượng góc trên bên trái để mở lại. Bấm tên dự án ở đầu bảng bên phải để xem cây tệp, thêm tệp, tạo thư mục hoặc đổi dự án.
+• Bấm nút … cạnh Chạy để đổi ngôn ngữ, bật Tự sửa lỗi hoặc Hoàn tác. Bấm Đầu ra hoặc Terminal ở đáy bảng để mở và dùng nút mũi tên xuống để thu gọn. Dấu × ở góc phải ẩn bảng, vẫn giữ dự án trong cuộc trò chuyện. Dấu × cạnh tên thư mục ở ô nhập bỏ chọn dự án.
+• Lời chào, câu hỏi, yêu cầu giải thích và “cho tôi code Python…” dùng Chat. Để xem một đoạn mã của Chat chạy thật, nhấn Chạy trong dự án mới bên dưới khối mã hoặc nhắn “chạy thử code đó”. Gọn chỉ dùng những khối mã có định dạng được hỗ trợ.
+• Gọn phân loại bằng quy tắc cục bộ. Khi sắp thao tác, ô nhập hiện loại tác vụ. Với một số câu mơ hồ, Gọn hỏi bạn chọn hoặc bổ sung yêu cầu. Để chắc chắn tin nhắn chỉ tạo câu trả lời, bật + → Chỉ trò chuyện hoặc thêm /chat đầu tin. Để giao việc cụ thể, nhập “Tạo web đếm số” hoặc “/code” kèm yêu cầu. Các nút lưu, chạy và Terminal vẫn dùng được khi bạn bấm trực tiếp.
+• Hỏi “giải thích main.py” để tham khảo phần đầu tệp đang mở trong dự án. Có thể đọc bản đang sửa mà chưa cần lưu. Để hỏi về tệp khác, bấm + → Đính kèm tệp. Một tệp UTF-8 mỗi lượt, tối đa 96 KiB. Gọn đọc tối đa 2.800 ký tự đầu và chỉ trả lời trong Chat. Lượt sau hãy đính kèm lại nếu cần. Nội dung đính kèm không được lưu riêng, câu trả lời trong tab có thể chứa trích dẫn từ tệp.
+• Bấm Tạo dự án Git hoặc Mở thư mục. Gọn tạo repo cục bộ trong Projects, nhánh main, chưa commit. Nếu mở thư mục có sẵn, Gọn sẽ thao tác trực tiếp ở đó và không khởi tạo lại Git. Bạn cũng có thể nhắn “tạo repo demo”, “tạo folder src”, “tạo file src/main.py”.
+• Khi chưa chọn dự án, hãy nhập “Tạo app Flask có tiêu đề Xin chào và GET /api trả JSON chứa tên ứng dụng”. Gọn sẽ tạo dự án mới, viết tệp, đề nghị xác nhận quyền chạy, cài thư viện và mở Preview. Nút Dừng server giải phóng cổng. Bấm liên kết cục bộ để xem trong tab riêng.
+• Ctrl+S để lưu, Ctrl+Enter để chạy. Esc hủy tác vụ. Tác vụ đã hủy có thể đã ghi tệp. Hoàn tác khôi phục lần ghi gần nhất của Gọn, bao gồm các lần tự sửa trong cùng tác vụ. Các thay đổi do chương trình, trình cài gói hoặc lệnh terminal thực hiện nằm ngoài thao tác hoàn tác. Hãy commit hoặc sao lưu trước khi sửa lớn. Tải lại dự án nếu có tệp thay đổi bên ngoài.
+• Mở Các bước thực hiện trong hội thoại để xem nhật ký. Lịch sử được giữ trong phiên tab. Bấm Ngoại tuyến ở góc dưới thanh bên để xem model, mức sử dụng RAM, giải phóng RAM hoặc thoát ứng dụng.
+
+QUYỀN CHẠY TRÊN MÁY
+
+Chỉ xác nhận tin cậy với mã và thư mục bạn đã kiểm tra. PowerShell, Flask, Node.js, gói cài đặt và các bản sửa tự động có thể thực thi bằng quyền tài khoản Windows, truy cập mạng và thay đổi tệp ngoài thư mục. Gọn không cô lập những tiến trình này khỏi máy. Kiểm tra mã AI đề xuất trước khi cấp quyền, nhất là với dự án có dữ liệu quan trọng. Đổi workspace sẽ dừng các tiến trình liên quan và bỏ quyền trong phiên.
+
+TỰ ĐỘNG VÀ GIỚI HẠN
+
+• Chế độ Tự động ưu tiên Qwen3.5 2B cho máy 8 GB và việc nhẹ. Với tệp dài, thay đổi nhiều tệp hoặc lỗi cần xử lý tiếp, bản đủ model có thể chuyển sang 4B nếu máy có ít nhất 11 GiB RAM và đủ RAM trống. Bản ZIP 8 GB chỉ kèm 2B. Gọn nạp từng model. Ngưỡng RAM trống khi nạp lần lượt là 3 và 5 GiB. Nút Giải phóng RAM dỡ model. Khi rảnh 5 phút Gọn tự dỡ model.
+• Mỗi tác vụ lập trình có tối đa 10 phút, tính cả đổi model và cài gói. Gọn dừng sớm khi đã đạt, không còn tiến triển, thiếu gói hoặc thiếu RAM. Bỏ chọn Tự sửa lỗi để tự xử lý lỗi. Nhấn Sửa lỗi khi muốn thử lại. Đầu ra hiển thị nhật ký thật. Một trang tải được vẫn cần kiểm tra chức năng.
+• Gọn ưu tiên các tệp được nêu tên và đoạn liên quan đến lỗi. Khi sửa tệp dài, hãy nêu tên hàm. Nếu đoạn không đủ rõ hoặc không duy nhất, hãy chia nhỏ tệp. Dự án nhỏ có tối đa 96 tệp văn bản UTF-8, 64 thư mục, 96 KiB mỗi tệp và tổng 512 KiB. Gọn bỏ qua tệp ẩn, node_modules, package-lock.json, __pycache__, tệp quá lớn và đuôi không hỗ trợ. Hỗ trợ .py .html .css .js .mjs .cjs .json .md .txt .csv .svg. Không hỗ trợ liên kết thư mục.
+
+CHẠY CHƯƠNG TRÌNH
+
+• Python thường dùng Pyodide 3.12 trong trình duyệt với bản sao tạm của mã và giới hạn 15 giây mỗi lần. Dùng Nhập / kiểm thử cho input() và giá trị mong đợi. Python → Web cho phép tạo index.html trong bộ nhớ tạm để Preview. Để chạy Python 3.13 với gói pip và ghi tệp thật, dùng Terminal, ví dụ python main.py.
+• Web tĩnh dùng HTML, CSS, JS và tài nguyên cục bộ trong iframe cách ly. Flask và Node.js chạy bằng tiến trình thật. Máy chủ được mở để phát triển cục bộ. Không triển khai công khai từ bản này.
+• Flask dùng tệp .py có app = Flask(__name__). Gọn cài Flask và các gói trong requirements.txt, rồi chạy Flask CLI với cổng riêng, không bật debug hay reload. Gói Python của mỗi dự án nằm dưới .envs cạnh EXE.
+• Node.js dùng tệp server.js, app.js hoặc tệp có .listen(). Nếu chọn package.json, Gọn chạy script start hoặc dev. Hãy để server đọc process.env.PORT và process.env.HOST, nhất là khi dùng npm run. Khi chạy tệp JS trực tiếp, Gọn hướng cổng TCP đầu tiên về 127.0.0.1. Với package.json có phụ thuộc, Gọn tự chạy npm install khi cần.
+• Mở Terminal cạnh Đầu ra. Dùng các phím mũi tên lên và xuống để xem lịch sử, Enter gửi lệnh hoặc dữ liệu stdin, Ctrl+C ở ô nhập để dừng. Mỗi lệnh mở một phiên PowerShell riêng. Lệnh cd thư mục con và cd .. lưu thư mục cho lệnh kế tiếp. Không hỗ trợ giao diện terminal toàn màn hình. Tối đa một lệnh và một server. Giới hạn bộ nhớ cho mỗi nhóm tiến trình là 768 MiB. Lệnh terminal dừng sau 10 phút. Dùng Chạy để giữ backend hoạt động.
+• Có thể nhập “npm install express” hoặc “pip install flask” ở ô nhắn tin. Các lệnh shell khác hãy gõ trực tiếp ở Terminal. Gọn kèm Flask 3.1 và Express 5 với các gói phụ thuộc để dùng ngoại tuyến. Với gói chưa có, có thể bật Tải gói online trong Terminal rồi chạy lại. Tùy chọn này áp dụng cho npm và pip. Mã được chạy vẫn có thể tự kết nối mạng. Mặc định pip chỉ cài wheel và npm bỏ qua script cài đặt nên một số gói cần biên dịch sẽ không hoạt động.
+
+KIỂM THỬ
+
+Khi tạo web tĩnh, bạn có thể ghi rõ tên phần tử, ví dụ “nút id save và nhãn id status”. Gọn kiểm tra các ID đã nêu trong trang sau khi tải và có thể thử sửa nếu thiếu. Hãy dùng tên ID kiểu chữ Latin, gạch dưới và gạch nối. Nếu muốn kiểm tra hành vi, hãy thêm các thao tác bấm và nội dung mong đợi theo mẫu sau.
+
+Bạn có thể tạo thủ công gon.tests.json ở gốc dự án. Chỉ giữ nhóm phù hợp. Tối đa 15 bước mỗi nhóm. Gọn đọc lại khi bắt đầu việc và không chấp nhận AI ghi đè tệp này. Các ví dụ dưới đây kiểm tra Python bình phương một số, giao diện web tĩnh có nút tăng và một API trả dữ liệu.
+
+{
+  "python": [
+    {"stdin":"3","stdout":"9"},
+    {"stdin":"-5","stdout":"25"}
+  ],
+  "web": [
+    {"selector":"#count","text":"0"},
+    {"selector":"#inc","click":true},
+    {"selector":"#count","text":"1"}
+  ],
+  "http": [
+    {"path":"/","status":200,"contains":"Xin chào"},
+    {"path":"/api","json":{"value":42}}
+  ]
+}
+
+Nhóm web dùng CSS selector và so sánh nội dung văn bản sau khi bỏ khoảng trắng ở hai đầu. Nhóm http chỉ gửi GET đến backend đang chạy, mặc định cần HTTP 200. JSON được kiểm tra theo các trường đã nêu. Các đường dẫn GET được nêu rõ trong yêu cầu cũng có thể được gọi khi kiểm tra. Hãy dùng dữ liệu thử nghiệm.
+
+THÀNH PHẦN
+
+Go, llama.cpp, Qwen3.5 GGUF, Pyodide, CPython 3.13, pip, Node.js 24 và npm. Xem Licenses và giấy phép kèm trong các gói. Mã nguồn Gọn ở src. Nếu cần biên dịch, mở PowerShell trong src với Go cho Windows x64 và đóng Gọn trước khi ghi đè EXE.
+
+go test ./...
+go build -buildvcs=false -trimpath -ldflags "-s -w -H=windowsgui" -o ..\Gon.exe .

@@ -1,0 +1,152 @@
+[
+  {
+    "model": "lite",
+    "question": "Mình tên là An, đang học làm bánh mì ở Huế. Hãy chào mình bằng một câu ngắn.",
+    "load_s": 2.608,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 133,
+      "window": 4096
+    },
+    "first_s": 0.234,
+    "timings": {
+      "predicted_n": 18,
+      "predicted_per_second": 17.11230807791536,
+      "prompt_n": 34,
+      "prompt_ms": 229.765,
+      "cache_n": 99
+    },
+    "done": true,
+    "answer": "Chào An! Chúc bạn học làm bánh mì Huế thật vui và thành công.",
+    "total_s": 1.233,
+    "peak_engine_mib": 1563.8,
+    "peak_app_mib": 10.3
+  },
+  {
+    "model": "lite",
+    "question": "Mình tên gì, đang học làm gì và ở đâu? Chỉ trả lời một câu.",
+    "load_s": 2.608,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 183,
+      "window": 4096
+    },
+    "first_s": 0.283,
+    "timings": {
+      "predicted_n": 14,
+      "predicted_per_second": 18.17808087008685,
+      "prompt_n": 33,
+      "prompt_ms": 264.408,
+      "cache_n": 150
+    },
+    "done": true,
+    "answer": "Chào bạn An, đang học làm bánh mì ở Huế.",
+    "total_s": 1.005,
+    "peak_engine_mib": 1563.8,
+    "peak_app_mib": 10.4
+  },
+  {
+    "model": "lite",
+    "question": "Viết một tin nhắn thân mật, khoảng 40 từ, rủ bạn qua nhà nếm mẻ bánh đầu tiên của mình lúc 4 giờ chiều thứ Bảy.",
+    "load_s": 2.608,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 244,
+      "window": 4096
+    },
+    "first_s": 0.342,
+    "timings": {
+      "predicted_n": 37,
+      "predicted_per_second": 16.80561643701325,
+      "prompt_n": 48,
+      "prompt_ms": 337.603,
+      "cache_n": 196
+    },
+    "done": true,
+    "answer": "Chào bạn An, em muốn rủ bạn qua nhà nếm mẻ bánh đầu tiên lúc 4h chiều Thứ Bảy nhé? Em sẽ chuẩn bị sẵn đồ ăn chờ bạn.",
+    "total_s": 2.49,
+    "peak_engine_mib": 1563.8,
+    "peak_app_mib": 10.6
+  },
+  {
+    "model": "quality",
+    "question": "Mình tên là An, đang học làm bánh mì ở Huế. Hãy chào mình bằng một câu ngắn.",
+    "load_s": 4.663,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 133,
+      "window": 8192
+    },
+    "first_s": 0.504,
+    "timings": {
+      "predicted_n": 6,
+      "predicted_per_second": 9.211377156153107,
+      "prompt_n": 34,
+      "prompt_ms": 500.674,
+      "cache_n": 99
+    },
+    "done": true,
+    "answer": "Xin chào An!",
+    "total_s": 1.053,
+    "peak_engine_mib": 2993.5,
+    "peak_app_mib": 13.3
+  },
+  {
+    "model": "quality",
+    "question": "Mình tên gì, đang học làm gì và ở đâu? Chỉ trả lời một câu.",
+    "load_s": 4.663,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 171,
+      "window": 8192
+    },
+    "first_s": 0.583,
+    "timings": {
+      "predicted_n": 14,
+      "predicted_per_second": 8.488160648234299,
+      "prompt_n": 33,
+      "prompt_ms": 578.973,
+      "cache_n": 138
+    },
+    "done": true,
+    "answer": "Bạn tên là An, đang học làm bánh mì ở Huế.",
+    "total_s": 2.123,
+    "peak_engine_mib": 2993.6,
+    "peak_app_mib": 13.4
+  },
+  {
+    "model": "quality",
+    "question": "Viết một tin nhắn thân mật, khoảng 40 từ, rủ bạn qua nhà nếm mẻ bánh đầu tiên của mình lúc 4 giờ chiều thứ Bảy.",
+    "load_s": 4.663,
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 0,
+      "limit": 256,
+      "tokens": 232,
+      "window": 8192
+    },
+    "first_s": 0.804,
+    "timings": {
+      "predicted_n": 31,
+      "predicted_per_second": 8.982982637691158,
+      "prompt_n": 48,
+      "prompt_ms": 798.87,
+      "cache_n": 184
+    },
+    "done": true,
+    "answer": "Cậu ơi, vào thứ Bảy này 4 giờ chiều, mình mời cậu qua nhà nếm thử chiếc bánh mì đầu tay của mình nhé!",
+    "total_s": 4.153,
+    "peak_engine_mib": 2993.6,
+    "peak_app_mib": 13.4
+  }
+]

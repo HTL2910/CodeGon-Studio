@@ -1,0 +1,46 @@
+[
+  {
+    "model": "lite",
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 4,
+      "limit": 512,
+      "tokens": 2576,
+      "window": 4096
+    },
+    "first_s": 11.875,
+    "timings": {
+      "predicted_n": 9,
+      "predicted_per_second": 16.494233203716153,
+      "prompt_n": 2477,
+      "prompt_ms": 11819.811,
+      "cache_n": 99
+    },
+    "done": true,
+    "reply": "Cậu gọi quán là Sen Trắng.",
+    "peak_engine_mib": 1564.1,
+    "peak_app_mib": 12.9
+  },
+  {
+    "model": "lite",
+    "status": "Đang đọc tin nhắn…",
+    "context": {
+      "dropped": 4,
+      "limit": 512,
+      "tokens": 2610,
+      "window": 4096
+    },
+    "first_s": 0.34,
+    "timings": {
+      "predicted_n": 4,
+      "predicted_per_second": 16.85469009843139,
+      "prompt_n": 26,
+      "prompt_ms": 296.346,
+      "cache_n": 2584
+    },
+    "done": true,
+    "reply": "Sen Trắng.",
+    "peak_engine_mib": 1564.6,
+    "peak_app_mib": 13.8
+  }
+]

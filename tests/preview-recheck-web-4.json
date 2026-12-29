@@ -1,0 +1,16 @@
+{
+  "original": "web-4",
+  "hashes": {
+    "index.html": "ce06b8acf11be86dedbb7b2ad2d3189505a8e4e6c6be943570902622d10ccbb2",
+    "assets/app.js": "41c98b6af2544ca1bb4ee9457947f0e1f5329c1be8de16c7ceb89bfdc9953b36",
+    "assets/style.css": "da610471ac0d57bd8a6a9f005b5f19fd3af4ea41c331041ab6033395e04d5588"
+  },
+  "values": [
+    "0",
+    "1",
+    "2"
+  ],
+  "errors": [],
+  "auto_fix": false,
+  "passed": true
+}
