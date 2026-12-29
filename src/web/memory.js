@@ -22,11 +22,12 @@ const ledger=(()=>{
   $('readOnly').checked=!!prefs.readOnly;
   if($('thinking'))$('thinking').checked=!!prefs.thinking;
   if($('agentAuto'))$('agentAuto').checked=!!prefs.agentAuto;
+  window.gonTheme?.set(prefs.theme==='dark'?'dark':'light');
   return {active:info.active||'',coding:!!prefs.coding};
  }
  function body(){
   return {action:'save',scope,version,
-   settings:{model:model.value,limit:limit.value,coding:document.body.classList.contains('agent'),readOnly:$('readOnly').checked,thinking:!!$('thinking')?.checked,agentAuto:!!$('agentAuto')?.checked},
+   settings:{model:model.value,limit:limit.value,coding:document.body.classList.contains('agent'),readOnly:$('readOnly').checked,thinking:!!$('thinking')?.checked,agentAuto:!!$('agentAuto')?.checked,theme:window.gonTheme?.get()||'light'},
    data:{id:chat.id,chats,workspace:window.gonAgent?.memo()}};
  }
  function warn(err){

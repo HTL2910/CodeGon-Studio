@@ -69,6 +69,7 @@
   <div id="ram">Đang đo RAM…</div><progress id="mem" max="100" value="0" aria-label="RAM đã dùng"></progress>
   <button id="release" disabled><svg><use href="#cpu"/></svg>Giải phóng RAM</button>
  </div>
+ <button id="themeToggle" aria-pressed="false"><svg><use href="#bulb"/></svg><span id="themeLabel">Giao diện tối</span></button>
  <button id="quit"><svg><use href="#power"/></svg>Thoát ứng dụng</button>
  </div>
 </aside>
@@ -96,7 +97,8 @@
    <div id="fileChip" hidden><svg><use href="#clip"/></svg><span id="fileLabel"></span><button id="forgetFile" class="icon" aria-label="Gỡ tệp"><svg><use href="#close"/></svg></button></div>
    <div id="intentHint" hidden></div>
    <div id="contextBar" hidden><button id="attachment"><svg><use href="#folder"/></svg><span id="attachedName"></span></button><button id="detach" class="icon" aria-label="Bỏ chọn dự án" title="Bỏ chọn dự án"><svg><use href="#close"/></svg></button></div>
-   <textarea id="query" rows="2" maxlength="16000" placeholder="Nhắn cho Gọn…" aria-label="Tin nhắn" autofocus></textarea>
+   <div id="slashMenu" class="slashMenu" role="listbox" aria-label="Lệnh nhanh" hidden></div>
+   <textarea id="query" rows="2" maxlength="16000" placeholder="Nhắn cho Gọn… (gõ / để mở lệnh nhanh)" aria-label="Tin nhắn" autofocus></textarea>
    <div class="tools">
     <div class="more">
      <button class="icon" id="more" title="Công cụ" aria-label="Công cụ" aria-expanded="false" aria-controls="toolsMenu"><svg><use href="#plus"/></svg></button>

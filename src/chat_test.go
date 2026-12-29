@@ -77,7 +77,7 @@ func TestSystemPrompts(t *testing.T) {
 	if agent != agentInstruction || systemPrompt("agent", false) != agentInstruction {
 		t.Fatal("agent prompt mismatch")
 	}
-	for _, want := range []string{"fullpath", "KHÔNG BAO GIỜ bịa lời từ chối", "delete_file", "mkdir", "install_package", `runtime:"native"`, "write_file/edit_file", "HTML5/CSS/JS", "SVG/Canvas", "Web Audio API", ".png", "120 dòng"} {
+	for _, want := range []string{"fullpath", "KHÔNG BAO GIỜ bịa lời từ chối", "delete_file", "mkdir", "install_package", `runtime:"native"`, "write_file/edit_file", "HTML5/CSS/JS", "SVG/Canvas", "Web Audio API", ".png", "120 dòng", "/review", "run_project"} {
 		if !strings.Contains(agent, want) {
 			t.Fatalf("agent prompt missing %q: %s", want, agent)
 		}

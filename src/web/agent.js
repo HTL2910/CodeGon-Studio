@@ -1127,13 +1127,16 @@ function context(q){
    (priorWork()?'Hoạt động trước trong hội thoại này: '+priorWork()+'\n':'')+
    (n?'Trích từ '+n+':\n'+src.slice(0,2200)+'\n':'')+(error?'Lỗi: '+error+'\n':'')+'Câu hỏi của người dùng: '};
 }
-function openResult(t){
- if(locked())return;
- if(t.project!==project?.name){toast('Hãy mở lại dự án “'+t.folder+'” để xem tệp.');return}
+function openFile(t,path){
+ if(locked()||!path)return;
+ if(t?.project&&t.project!==project?.name){toast('Hãy mở lại dự án “'+(t.folder||t.project)+'” để xem tệp.');return}
  switchMode(true);
- if(selected===t.file)return;
- if(!Object.hasOwn(project.files,t.file)){toast('Tệp không còn trong dự án.');return}
- if(canLeave())focusFile(t.file);
+ if(!Object.hasOwn(project?.files||{},path)){toast('Tệp không còn trong dự án.');return}
+ if(selected===path){tab(false);return}
+ if(canLeave())focusFile(path);
+}
+function openResult(t){
+ openFile(t,t?.file);
 }
 function openTool(id){
  if(id==='openFolder'||id==='createProject'||id==='addFile'){$(id).click();return}
@@ -1166,6 +1169,11 @@ function choose(t,execute){
 }
 function dispatch(q,req){
  if(req.kind==='agent'){runAgentTask(q.replace(/^\/agent\s+/i,''));return}
+ if(req.kind==='fix_agent'){
+  const rest=q.trim().replace(/^\/fix\b\s*/i,'');
+  const dir='Hãy dùng read_file và search_code kiểm tra mã nguồn'+(failure?' cùng lỗi gần nhất:\n'+failure.slice(-900):'')+', chẩn đoán nguyên nhân gốc rễ, sửa chính xác bằng edit_file rồi gọi run_project để chạy kiểm chứng.'+(rest?'\nYêu cầu bổ sung: '+rest:'');
+  runAgentTask(q,dir);return;
+ }
  if(req.kind==='view'){openTool(req.panel);return}
  if(req.kind==='run'){
   if(attached()&&!entry()&&!req.file&&hasPriorIdea()){
@@ -1187,6 +1195,27 @@ function hint(){
  const s=query.value.trim(),message=$('intentHint');
  const ro=$('readOnly').checked||documents.has(chat);
  if(!s||ro||locked()){message.hidden=true;return}
+ if(/^\/chat\b/i.test(s)){message.hidden=true;return}
+ if(/^\/fix\b/i.test(s)){
+  message.hidden=false;
+  message.textContent='Agent tự chủ · Chẩn đoán & sửa lỗi trong '+(attached()?shortName(project):project?'Cần xác nhận dự án':'Chưa mở dự án');
+  return;
+ }
+ if(/^\/test\b/i.test(s)){
+  message.hidden=false;
+  message.textContent='Chạy & kiểm thử · '+(attached()?shortName(project):project?'Cần xác nhận dự án':'Chưa mở dự án');
+  return;
+ }
+ if(/^\/review\b/i.test(s)){
+  message.hidden=false;
+  message.textContent='Review chỉ đọc · '+(attached()?shortName(project):'Cần mở dự án');
+  return;
+ }
+ if(/^\/explain\b/i.test(s)){
+  message.hidden=false;
+  message.textContent='Giải thích dự án (chỉ đọc) · '+(attached()?shortName(project):'Cần mở dự án');
+  return;
+ }
  const explicitAgent=/^\/agent\s+/i.test(s);
  const hasFiles=attached()&&Object.keys(project?.files||{}).length>0;
  const req=intent(s,attached());
@@ -1211,10 +1240,24 @@ function hint(){
 }
 function route(q){
  status('');
+ const trimmed=q.trim();
+ if(/^\/(?:review|explain)\b/i.test(trimmed))return false;
  if($('readOnly').checked||documents.has(chat))return false;
  const hasFiles=attached()&&Object.keys(project?.files||{}).length>0;
- if(/^\/agent\s+/i.test(q.trim())){
-  const stripped=q.trim().replace(/^\/agent\s+/i,'').trim();
+ if(/^\/fix\b/i.test(trimmed)){
+  if(!project){status('Hãy mở hoặc tạo dự án trước khi dùng /fix.',true);return true}
+  if(!attached()){clarify(q,{kind:'fix_agent'});return true}
+  dispatch(q,{kind:'fix_agent'});return true;
+ }
+ if(/^\/test\b/i.test(trimmed)){
+  if(!project){status('Hãy mở hoặc tạo dự án trước khi dùng /test.',true);return true}
+  const rest=trimmed.replace(/^\/test\b\s*/i,'').trim();
+  const req={kind:'run',file:rest||undefined};
+  if(!attached()){clarify(q,req);return true}
+  dispatch(q,req);return true;
+ }
+ if(/^\/agent\s+/i.test(trimmed)){
+  const stripped=trimmed.replace(/^\/agent\s+/i,'').trim();
   if(!stripped)return false;
   if(project&&!attached())clarify(q,{kind:'agent'});
   else runAgentTask(stripped);
@@ -1271,8 +1314,8 @@ if($('agentToggle'))$('agentToggle').onclick=()=>{
 };
 document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{menu(false);openTool(b.dataset.tool)});
 window.gonAgent={
- importCode,route,hint,context,workspaceRelevant,workspaceContext,choose,openResult,recover,sync,visit,memo,canLeave,
- hide:()=>switchMode(false),changeThread,running:()=>!!controller,
+ importCode,route,hint,context,workspaceRelevant,workspaceContext,choose,openFile,openResult,recover,sync,visit,memo,canLeave,
+ isAttached:attached,hide:()=>switchMode(false),changeThread,running:()=>!!controller,
  active:()=>!!controller||operation,stop:()=>controller?.abort(),
  projectApi:api,getProject:()=>project,getSelected:()=>selected,isDirty:dirty,
  getEditorSource:()=>source.value,ensureSaved,applyProject,runToolFile,installToolPackages,runToolCommand

@@ -274,7 +274,33 @@ window.gonTools=(()=>{
  }
 
  function cleanPath(p){
-  return String(p||'').trim().replaceAll('\\','/').replace(/^\.\//,'').replace(/^\/+/,'');
+  let s=String(p||'').trim().replaceAll('\\','/').replace(/^\.\//,'');
+  if(!s||s.includes('..'))return s.replace(/^\/+/,'');
+  const proj=window.gonAgent?.getProject?.();
+  if(proj?.folder){
+   const folder=proj.folder.replaceAll('\\','/').replace(/\/+$/,'');
+   const sLow=s.toLowerCase(),fLow=folder.toLowerCase();
+   if(sLow===fLow)return '';
+   if(sLow.startsWith(fLow+'/'))s=s.slice(folder.length+1);
+   else{
+    const folderName=folder.split('/').pop()||'';
+    const fnLow=folderName.toLowerCase();
+    const files=proj.files||{},dirs=proj.dirs||[];
+    if(fnLow&&!Object.hasOwn(files,s)&&!dirs.includes(s)){
+     if(sLow===fnLow||sLow.endsWith('/'+fnLow))return '';
+     const marker='/'+fnLow+'/';
+     const idx=sLow.lastIndexOf(marker);
+     if(idx>=0){
+      const rel=s.slice(idx+marker.length);
+      if(Object.hasOwn(files,rel)||dirs.includes(rel)||/^[a-zA-Z]:\/|^\/|\/projects\//i.test(s))s=rel;
+     }else if(sLow.startsWith(fnLow+'/')){
+      const rel=s.slice(fnLow.length+1);
+      if(Object.hasOwn(files,rel)||dirs.includes(rel))s=rel;
+     }
+    }
+   }
+  }
+  return s.replace(/^\/+/,'');
  }
 
  function parseArgs(raw){
@@ -443,7 +469,7 @@ window.gonTools=(()=>{
     agent.applyProject(updated,p);
     if(ctx.touched)ctx.touched.add(p);
     const diff=buildDiff(args.old_text,args.new_text);
-    return {label:desc.label,output:'Đã sửa '+p+'.',detail:diff||'Đã áp dụng thay đổi.',isDiff:true,badge:'Đã sửa',file:p};
+    return {label:desc.label,output:'Đã sửa '+p+'.',detail:diff||'Đã áp dụng thay đổi.',isDiff:true,badge:'Đã sửa',file:p,op:'edit'};
    }
 
    if(name==='write_file'){
@@ -458,7 +484,7 @@ window.gonTools=(()=>{
     if(ctx.touched)ctx.touched.add(p);
     const isDiff=typeof prev==='string';
     const detail=isDiff?buildDiff(prev,args.content):args.content.slice(0,1600);
-    return {label:desc.label,output:'Đã lưu '+p+'.',detail,isDiff,badge:isDiff?'Đã cập nhật':'Đã tạo',file:p};
+    return {label:desc.label,output:'Đã lưu '+p+'.',detail,isDiff,badge:isDiff?'Đã cập nhật':'Đã tạo',file:p,op:isDiff?'edit':'add'};
    }
 
    if(name==='delete_file'){
@@ -468,7 +494,7 @@ window.gonTools=(()=>{
     await agent.ensureSaved(ctx.batch||'');
     const updated=await agent.projectApi('delete_file',{path:p,batch:ctx.batch||''});
     agent.applyProject(updated,'');
-    return {label:desc.label,output:'Đã xóa '+p+'.',detail:'Đã xóa tệp '+p+' (có thể Hoàn tác trong tùy chọn chạy).',badge:'Đã xóa'};
+    return {label:desc.label,output:'Đã xóa '+p+'.',detail:'Đã xóa tệp '+p+' (có thể Hoàn tác trong tùy chọn chạy).',badge:'Đã xóa',file:p,op:'del'};
    }
 
    if(name==='mkdir'){
@@ -488,7 +514,7 @@ window.gonTools=(()=>{
     const text=res.error?'Lỗi khi chạy '+(res.file||target||'dự án')+':\n'+res.error+(body&&!res.error.includes(body.slice(0,80))?'\nĐầu ra:\n'+body:''):
       'Chạy '+(res.file||target||'dự án')+' thành công.'+(body?'\nĐầu ra:\n'+body:'');
     const out=text.slice(0,2500);
-    return {label:'Chạy '+(res.file||target||'dự án')+(res.runtime==='native'?' (Python 3.13)':''),output:out,detail:out,error:!!res.error,badge:res.error?'Lỗi':'OK',file:res.file||target};
+    return {label:'Chạy '+(res.file||target||'dự án')+(res.runtime==='native'?' (Python 3.13)':''),output:out,detail:out,error:!!res.error,badge:res.error?'Lỗi':'OK',file:res.file||target,mode:res.mode||'',runtime:res.runtime||''};
    }
 
    if(name==='install_package'){
@@ -523,21 +549,33 @@ window.gonTools=(()=>{
    return {label:desc.label,output:'Công cụ không tồn tại: '+name,error:true,badge:'Lỗi'};
   }catch(e){
    if(e?.name==='AbortError'||ctx.signal?.aborted)throw e;
-   const msg=problem(e);
+   let msg=problem(e);
+   if((name==='read_file'||name==='edit_file')&&/Không tìm thấy tệp/i.test(msg)){
+    const sample=Object.keys(agent.getProject()?.files||{}).slice(0,8);
+    if(sample.length)msg+=' (Dùng đường dẫn tương đối như: '+sample.join(', ')+')';
+   }
    return {label:desc.label,output:'Lỗi thực thi '+name+': '+msg,detail:msg,error:true,badge:'Lỗi'};
   }
+ }
+
+ function isRunnableMutation(p){
+  return /\.(?:html|css|js|mjs|cjs|py)$/i.test(p)||p.toLowerCase()==='package.json';
  }
 
  async function runLoop({turn,messages,tools,mode='',signal,onUpdate=()=>{},batch='',taskId='',limit=512,skipped=0}){
   const maxSteps=mode==='agent'?10:5;
   const conv=messages.map(m=>({...m}));
   const touched=new Set();
+  const mutated=new Map();
   if(!Array.isArray(turn.tools))turn.tools=[];
-  let lastSig='',forceFinal=false,didFinalNoTools=false;
+  let lastSig='',forceFinal=false,didFinalNoTools=false,needsVerify=false,autoVerified=false;
   for(let step=0;step<=maxSteps;step++){
    signal.throwIfAborted();
    const allowTools=!forceFinal&&step<maxSteps&&Array.isArray(tools)&&tools.length>0;
    if(!allowTools)didFinalNoTools=true;
+   if(mode==='agent'){
+    onUpdate('progress',{step:Math.min(step+1,maxSteps),max:maxSteps,label:step===0?'Đang lập kế hoạch…':'Đang xử lý…'});
+   }
    const body={
     model:model.value,
     limit:Number(limit)||512,
@@ -575,6 +613,42 @@ window.gonTools=(()=>{
    },signal,taskId);
    signal.throwIfAborted();
    if(!stepCalls.length||!allowTools){
+    if(mode==='agent'&&!stepCalls.length&&needsVerify&&!autoVerified&&!signal.aborted&&step<maxSteps){
+     autoVerified=true;needsVerify=false;
+     conv.push({role:'assistant',content:stepText||'Đã cập nhật mã nguồn.'});
+     onUpdate('progress',{step:Math.min(step+1,maxSteps),max:maxSteps,label:'Tự kiểm chứng dự án…'});
+     const vCard={
+      id:'autoverify_'+step,name:'run_project',args:'tự kiểm chứng',
+      label:'Tự kiểm chứng dự án',status:'running',badge:'Đang chạy…',output:'',detail:'',isDiff:false
+     };
+     turn.tools.push(vCard);
+     onUpdate('tool_start',vCard);
+     const vRes=await executeTool('run_project','{}',{signal,batch,touched});
+     vCard.label='Tự kiểm chứng '+(vRes.file||'dự án');
+     vCard.status=vRes.error?'error':'done';
+     vCard.badge=vRes.error?'Lỗi':'OK';
+     vCard.output=vRes.output||'';
+     vCard.detail=String(vRes.detail||vRes.output||'').slice(0,2600);
+     if(vRes.file)turn.file=vRes.file;
+     onUpdate('tool_done',vCard);
+     if(!vRes.error){
+      if(stepCut)turn.cut=true;
+      break;
+     }
+     const diag=diagnoseError(vRes.output,vRes.mode||'',{runtime:vRes.runtime||'',canUndo:!!window.gonAgent?.getProject()?.undo});
+     if(diag&&(diag.kind==='missing_package'||diag.kind==='missing_asset'||diag.kind==='env_limit')){
+      turn.diagnosis=diag;
+      break;
+     }
+     if(step<maxSteps-1){
+      conv.push({
+       role:'user',
+       content:'Kiểm chứng tự động bằng run_project vừa báo lỗi:\n'+vRes.output.slice(-1600)+'\nHãy tự sửa lỗi trên bằng edit_file hoặc write_file rồi gọi run_project để kiểm chứng lại.'
+      });
+      forceFinal=false;
+      continue;
+     }
+    }
     if(stepCut)turn.cut=true;
     break;
    }
@@ -618,6 +692,7 @@ window.gonTools=(()=>{
      isDiff:false
     };
     turn.tools.push(card);
+    if(mode==='agent')onUpdate('progress',{step:Math.min(step+1,maxSteps),max:maxSteps,label:card.label});
     onUpdate('tool_start',card);
     const res=await executeTool(fnName,fnArgs,{signal,batch,touched});
     card.status=res.error?'error':'done';
@@ -626,7 +701,20 @@ window.gonTools=(()=>{
     card.detail=String(res.detail||res.output||'').slice(0,2600);
     card.isDiff=!!res.isDiff;
     if(res.label)card.label=res.label;
-    if(res.file)turn.file=res.file;
+    if(res.file&&res.op!=='del')turn.file=res.file;
+    if(!res.error){
+     if(fnName==='edit_file'||fnName==='write_file'){
+      const p=res.file;
+      if(p){
+       if(!mutated.has(p)||mutated.get(p)==='del')mutated.set(p,res.op||'edit');
+       if(isRunnableMutation(p))needsVerify=true;
+      }
+     }else if(fnName==='delete_file'&&res.file){
+      mutated.set(res.file,'del');
+     }else if(fnName==='run_project'){
+      needsVerify=false;
+     }
+    }
     onUpdate('tool_done',card);
     conv.push({
      role:'tool',
@@ -656,7 +744,10 @@ window.gonTools=(()=>{
     onUpdate('text',turn.a);
    }
   }
-  return {touched:[...touched]};
+  if(mutated.size){
+   turn.changedFiles=[...mutated.entries()].map(([path,op])=>({path,op}));
+  }
+  return {touched:[...touched],changedFiles:turn.changedFiles||[]};
  }
 
  return {READ_TOOLS,AGENT_TOOLS,executeTool,runLoop,buildDiff,describeCall,needsNativePython,diagnoseError};

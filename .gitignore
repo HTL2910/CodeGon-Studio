@@ -17,6 +17,8 @@ Projects/
 
 # Test artifacts & caches
 tests/server.log
+tests/gon-agent-*/
+**/server.log
 tests/npm-seed/node_modules/
 __pycache__/
 *.pyc

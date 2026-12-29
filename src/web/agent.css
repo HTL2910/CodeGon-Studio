@@ -131,3 +131,29 @@ input[type=checkbox]{accent-color:var(--green)}
  #workspace .bar{padding-inline:6px;gap:2px} .panelTop{padding-inline:6px}
 }
 @media(max-width:420px){#workspace .bar #termTab svg{display:none}#workspace .bar button{font-size:12px}#exitStatus{font-size:11px}}
+[data-theme="dark"] #workspace{background:var(--surface);border-color:var(--line)}
+[data-theme="dark"] .views{background:#1c1b18}
+[data-theme="dark"] .views button{color:var(--muted)}
+[data-theme="dark"] .views button.selected{background:#2c2b26;color:var(--green);box-shadow:0 1px 3px #00000050}
+[data-theme="dark"] .panelTop button,[data-theme="dark"] .paths button,[data-theme="dark"] .filesHead button{color:#b6b4ac}
+[data-theme="dark"] .panelTop #run{background:#1b7a5e;color:#fff}
+[data-theme="dark"] .filesHead{border-top-color:var(--line)}
+[data-theme="dark"] .projectPicker:hover,[data-theme="dark"] #tree .chosen{background:#283831}
+[data-theme="dark"] #location{color:var(--muted)}
+[data-theme="dark"] .blank{background:var(--surface)}
+[data-theme="dark"] .blank .paper{background:var(--soft)}
+[data-theme="dark"] .blank button{border-color:#3b3a34;color:var(--green)}
+[data-theme="dark"] .blank .blankActions button:first-child,[data-theme="dark"] .blank #firstFile{background:#1b7a5e;color:#fff;border-color:#1b7a5e}
+[data-theme="dark"] .fileTop{background:#201f1c;border-bottom-color:var(--line);color:#b8b6ae}
+[data-theme="dark"] #source{background:var(--surface);color:#e8e6df}
+[data-theme="dark"] .console{background:#1f1e1b;border-top-color:var(--line)}
+[data-theme="dark"] .bar button.selected{background:#283831;color:var(--green)}
+[data-theme="dark"] #output{color:#d9d7cf}
+[data-theme="dark"] #stdin,[data-theme="dark"] #expected{background:#191815;color:var(--ink);border-bottom-color:var(--line)}
+[data-theme="dark"] #exitStatus{color:#62c79d}
+[data-theme="dark"] #exitStatus.bad{color:#ee8e7b}
+[data-theme="dark"] #serverBar{background:#21312a;border-bottom-color:#2e473c;color:#85d1b1}
+[data-theme="dark"] #serverLink{color:#85d1b1}
+[data-theme="dark"] .events .problem{color:#ee8e7b}
+[data-theme="dark"] .events .done{color:#62c79d}
+[data-theme="dark"] .events pre{background:#141311}
